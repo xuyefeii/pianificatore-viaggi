@@ -503,10 +503,9 @@ const BASE_LIST = [
 ];
 
 /* Servizi gratuiti (nessuna chiave API) */
-const TILE = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';   // CartoDB Positron (chiaro, desaturato)
-const ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>';
-const TILE_OPTS = { maxZoom: 20, subdomains: 'abcd', attribution: ATTR };
-const TILE_OSM = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';              // di riserva se CartoDB non risponde
+const TILE = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';                    // OpenStreetMap standard (nessuna chiave API)
+const ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
+const TILE_OPTS = { maxZoom: 19, attribution: ATTR };
 const NOMINATIM = 'https://nominatim.openstreetmap.org/search';
 const OSRM = 'https://routing.openstreetmap.de/routed-foot/route/v1/foot';   // profilo "a piedi"
 /* Prugna e antracite: i pin sono piccoli medaglioni. Nella vista "Tutti i giorni" ogni giorno ha il suo colore */
@@ -750,13 +749,12 @@ function mountMap(slot) {
   map = L.map(mapEl, { attributionControl: false }).setView([45, 10], 4);
   const tiles = L.tileLayer(TILE, TILE_OPTS).addTo(map);
   L.control.attribution({ position: 'bottomleft' }).addTo(map);
-  // Diagnosi: se nessuna tessera arriva, prova OpenStreetMap; se fallisce ancora, spiega il problema sulla mappa
-  let ok = 0, bad = 0, swapped = false;
+  // Diagnosi: se nessuna tessera arriva, spiega il problema sulla mappa
+  let ok = 0, bad = 0;
   tiles.on('tileload', () => { ok++; setMapNote(''); });
   tiles.on('tileerror', () => {
     bad++;
-    if (ok === 0 && bad === 4 && !swapped) { swapped = true; tiles.setUrl(TILE_OSM); }
-    else if (ok === 0 && bad >= 8) setMapNote('Le tessere della mappa non si caricano. Controlla la connessione, disattiva ad blocker o VPN e ricarica la pagina.');
+    if (ok === 0 && bad >= 8) setMapNote('Le tessere della mappa non si caricano. Controlla la connessione, disattiva ad blocker o VPN e ricarica la pagina.');
   });
   setTimeout(() => {
     if (map && getComputedStyle(map.getPane('tilePane')).position !== 'absolute')
