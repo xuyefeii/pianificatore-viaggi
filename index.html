@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F9F6F0">
+<meta name="description" content="Pianifica i tuoi viaggi giorno per giorno: tappe, mappa, percorsi a piedi, suggerimenti nei dintorni, checklist e budget. Funziona anche da smartphone e iPad.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Viaggi">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pianificatore viaggi">
+<meta property="og:description" content="Itinerari giorno per giorno con mappa, percorsi a piedi, checklist e budget.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238C4A63'/%3E%3Cpath d='M32 10c1.6 12 7.4 20.4 22 22-14.6 1.6-20.4 10-22 22-1.6-12-7.4-20.4-22-22 14.6-1.6 20.4-10 22-22z' fill='none' stroke='%23F9F6F0' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238C4A63'/%3E%3Cpath d='M32 10c1.6 12 7.4 20.4 22 22-14.6 1.6-20.4 10-22 22-1.6-12-7.4-20.4-22-22 14.6-1.6 20.4-10 22-22z' fill='none' stroke='%23F9F6F0' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>Pianificatore viaggi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=La+Belle+Aurore&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap">
+<style>
+/* ===== Leaflet: stile essenziale incorporato (la mappa funziona anche se un foglio di stile esterno viene bloccato) ===== */
+.leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-zoom-box,.leaflet-image-layer,.leaflet-layer{position:absolute;left:0;top:0}
+.leaflet-container{overflow:hidden;position:relative;-webkit-tap-highlight-color:transparent;outline-offset:1px}
+.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow{-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.leaflet-tile::selection{background:transparent}
+.leaflet-marker-icon,.leaflet-marker-shadow{display:block}
+.leaflet-container .leaflet-overlay-pane svg{max-width:none!important;max-height:none!important}
+.leaflet-container .leaflet-marker-pane img,.leaflet-container .leaflet-shadow-pane img,.leaflet-container .leaflet-tile-pane img,.leaflet-container img.leaflet-image-layer,.leaflet-container .leaflet-tile{max-width:none!important;max-height:none!important;width:auto;padding:0}
+.leaflet-container img.leaflet-tile{mix-blend-mode:plus-lighter}
+.leaflet-container.leaflet-touch-zoom{touch-action:pan-x pan-y}
+.leaflet-container.leaflet-touch-drag{touch-action:none;touch-action:pinch-zoom}
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom{touch-action:none}
+.leaflet-tile{filter:inherit;visibility:hidden}
+.leaflet-tile-loaded{visibility:inherit}
+.leaflet-zoom-box{width:0;height:0;box-sizing:border-box;z-index:800;border:2px dotted #8C4A63;background:rgba(255,255,255,.5)}
+.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-shadow-pane{z-index:500}
+.leaflet-marker-pane{z-index:600}.leaflet-tooltip-pane{z-index:650}.leaflet-popup-pane{z-index:700}
+.leaflet-map-pane canvas{z-index:100}.leaflet-map-pane svg{z-index:200}
+.leaflet-control{position:relative;z-index:800;pointer-events:auto;float:left;clear:both}
+.leaflet-top,.leaflet-bottom{position:absolute;z-index:1000;pointer-events:none}
+.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}
+.leaflet-right .leaflet-control{float:right}
+.leaflet-top .leaflet-control{margin-top:10px}.leaflet-bottom .leaflet-control{margin-bottom:10px}
+.leaflet-left .leaflet-control{margin-left:10px}.leaflet-right .leaflet-control{margin-right:10px}
+.leaflet-fade-anim .leaflet-popup{opacity:0;transition:opacity .2s linear}
+.leaflet-fade-anim .leaflet-map-pane .leaflet-popup{opacity:1}
+.leaflet-zoom-animated{transform-origin:0 0}
+svg.leaflet-zoom-animated{will-change:transform}
+.leaflet-zoom-anim .leaflet-zoom-animated{transition:transform .25s cubic-bezier(0,0,.25,1)}
+.leaflet-zoom-anim .leaflet-tile,.leaflet-pan-anim .leaflet-tile{transition:none}
+.leaflet-zoom-anim .leaflet-zoom-hide{visibility:hidden}
+.leaflet-interactive{cursor:pointer}
+.leaflet-grab{cursor:grab}
+.leaflet-crosshair,.leaflet-crosshair .leaflet-interactive{cursor:crosshair}
+.leaflet-popup-pane,.leaflet-control{cursor:auto}
+.leaflet-dragging .leaflet-grab,.leaflet-dragging .leaflet-grab .leaflet-interactive,.leaflet-dragging .leaflet-marker-draggable{cursor:grabbing}
+.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-image-layer,.leaflet-pane>svg path,.leaflet-tile-container{pointer-events:none}
+.leaflet-marker-icon.leaflet-interactive,.leaflet-image-layer.leaflet-interactive,.leaflet-pane>svg path.leaflet-interactive,svg.leaflet-image-layer.leaflet-interactive path{pointer-events:auto}
+.leaflet-container{background:#ddd;font-size:12px;line-height:1.5}
+.leaflet-bar a{background:#fff;border-bottom:1px solid #ccc;width:30px;height:30px;line-height:30px;display:block;text-align:center;text-decoration:none;color:#000}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:#f4f4f4}
+.leaflet-bar a.leaflet-disabled{cursor:default;background:#f4f4f4;color:#bbb}
+.leaflet-control-zoom-in,.leaflet-control-zoom-out{font:bold 20px 'Lucida Console',Monaco,monospace;text-indent:1px}
+.leaflet-container .leaflet-control-attribution{background:rgba(255,255,255,.8);margin:0}
+.leaflet-control-attribution{padding:0 5px;color:#333;line-height:1.4}
+.leaflet-control-attribution a{text-decoration:none}
+.leaflet-control-attribution a:hover{text-decoration:underline}
+.leaflet-attribution-flag{display:inline!important;vertical-align:baseline!important;width:1em;height:.6669em}
+.leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}
+.leaflet-popup-content-wrapper{padding:1px;text-align:left;border-radius:12px}
+.leaflet-popup-content{margin:13px 24px 13px 20px;line-height:1.3;font-size:13px;min-height:1px}
+.leaflet-popup-tip-container{width:40px;height:20px;position:absolute;left:50%;margin-top:-1px;margin-left:-20px;overflow:hidden;pointer-events:none}
+.leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;pointer-events:auto;transform:rotate(45deg)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fff;color:#333;box-shadow:0 3px 14px rgba(0,0,0,.4)}
+.leaflet-tooltip{position:absolute;padding:6px;background:#fff;border:1px solid #fff;border-radius:3px;color:#222;white-space:nowrap;-webkit-user-select:none;user-select:none;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.leaflet-tooltip.leaflet-interactive{cursor:pointer;pointer-events:auto}
+.leaflet-tooltip-top:before,.leaflet-tooltip-bottom:before,.leaflet-tooltip-left:before,.leaflet-tooltip-right:before{position:absolute;pointer-events:none;border:6px solid transparent;background:transparent;content:""}
+.leaflet-tooltip-bottom{margin-top:6px}.leaflet-tooltip-top{margin-top:-6px}.leaflet-tooltip-left{margin-left:-6px}.leaflet-tooltip-right{margin-left:6px}
+.leaflet-tooltip-bottom:before,.leaflet-tooltip-top:before{left:50%;margin-left:-6px}
+.leaflet-tooltip-top:before{bottom:0;margin-bottom:-12px;border-top-color:#fff}
+.leaflet-tooltip-bottom:before{top:0;margin-top:-12px;border-bottom-color:#fff}
+.leaflet-tooltip-left:before,.leaflet-tooltip-right:before{top:50%;margin-top:-6px}
+.leaflet-tooltip-left:before{right:0;margin-right:-12px;border-left-color:#fff}
+.leaflet-tooltip-right:before{left:0;margin-left:-12px;border-right-color:#fff}
+
+/* ===== Palette e tipografia: Chic Editorial Art Book ===== */
+:root{
+  --ivory:#F9F6F0; --chalk:#FFFFFF; --ink:#222021; --plum:#8C4A63; --sage:#4F5D46;
+  --hair:#DCD5C9; --hair-2:#C7BDAD; --mute:#6D675F; --cream:#F3EEE4; --plum-soft:#F2E8EC; --sage-soft:#E9EDE4;
+  --rose:#C27C93; --danger:#9B3D3D;
+  --transport:#5E7385; --food:#A9693A; --sights:#8C4A63; --stay:#4F5D46; --shop:#9A6B86; --other:#7A746B;
+  --serif:'Cormorant Garamond','Bodoni Moda',Georgia,'Times New Roman',serif;
+  --sans:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --script:'La Belle Aurore','Segoe Script','Bradley Hand',cursive;
+  --w:720px;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 16px/1.55 var(--sans);letter-spacing:.012em;font-variant-numeric:tabular-nums lining-nums;color:var(--ink);background:var(--ivory);
+  padding-bottom:calc(150px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 16px}
+.sp{flex:1}
+.ic{flex:none;vertical-align:-.2em}
+.mute{color:var(--mute);font-size:13.5px}
+.eyebrow{font:500 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.eyebrow.plum{color:var(--plum)}
+.deco{display:inline-flex;color:var(--plum)}
+.sig{font:400 19px/1.35 var(--script);color:var(--plum)}
+.oval{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border:1px solid var(--plum);border-radius:99px;color:var(--plum);
+  font:500 10.5px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+
+/* ===== Copertina (monografia d'arte) ===== */
+.cover{position:relative;background:var(--chalk);border-bottom:1px solid var(--hair);
+  padding:calc(22px + env(safe-area-inset-top)) max(22px,calc((100vw - var(--w))/2 + 22px)) 30px}
+.cover::before{content:"";position:absolute;inset:8px;border:1px solid var(--hair);pointer-events:none}
+.cover-bar{position:relative;display:flex;align-items:center;gap:8px}
+.cover-main{position:relative;margin-top:22px}
+.cover h1{font:italic 300 clamp(52px,15vw,92px)/.92 var(--serif);letter-spacing:-.02em;margin:12px 0 18px;overflow-wrap:anywhere}
+.cover-sub{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px}
+.cover .sig{margin-top:14px}
+.saved{display:inline-flex;align-items:center;gap:5px;font:500 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--sage);opacity:0;transition:opacity .4s}
+.saved.show{opacity:1}
+.icon-btn{width:40px;height:40px;flex:none;display:grid;place-items:center;border:1px solid var(--hair);border-radius:50%;background:var(--chalk);color:var(--ink);
+  transition:background .3s,border-color .3s,color .3s}
+.icon-btn:hover{background:var(--plum-soft);border-color:var(--plum);color:var(--plum)}
+
+/* ===== Pannelli, titoli ===== */
+.card{background:var(--chalk);border:1px solid var(--hair);border-radius:4px;padding:20px;margin-top:16px}
+.card h2{font:500 26px/1.1 var(--serif)}
+.sect{display:flex;align-items:center;gap:9px;margin-bottom:8px;padding-bottom:10px;border-bottom:1px solid var(--hair);
+  font:500 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--plum)}
+.between{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.center{text-align:center;margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:40px 16px;color:var(--mute)}
+.empty .deco{color:var(--plum)}
+.empty .sig{font-size:21px}
+
+.list{list-style:none;padding:0;display:grid;gap:14px;margin-top:26px}
+.tripcard,.stop{position:relative;background:var(--chalk);border:1px solid var(--hair);border-radius:4px;transition:border-color .45s ease}
+.tripcard::before,.stop::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .5s ease;
+  background:radial-gradient(100% 150% at 0 0,rgba(140,74,99,.075),transparent 62%)}
+.tripcard:hover,.stop:hover{border-color:var(--hair-2)}
+.tripcard:hover::before,.stop:hover::before{opacity:1}
+.tripcard{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;width:100%;text-align:left;color:var(--ink);padding:20px}
+.tc-no{font:italic 300 36px/1 var(--serif);color:var(--plum);min-width:2ch}
+.tc-title{display:block;font:500 clamp(26px,7vw,34px)/1.05 var(--serif);overflow-wrap:anywhere}
+.tc-meta{display:block;margin-top:7px;font-size:12.5px;color:var(--mute)}
+@media (max-width:480px){.tripcard{grid-template-columns:auto 1fr}.tripcard .oval{grid-column:2;justify-self:start}}
+
+/* ===== Giorni ===== */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 16px 14px;margin:0 -16px;scroll-snap-type:x proximity;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-width:70px;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 12px 8px;
+  background:var(--chalk);color:var(--ink);border:1px solid var(--hair);border-bottom:2px solid var(--dc,var(--plum));border-radius:4px;
+  transition:background .3s,border-color .3s,color .3s}
+.chip:hover{border-color:var(--hair-2);border-bottom-color:var(--dc,var(--plum))}
+.chip b{font:500 9.5px/1 var(--sans);text-transform:uppercase;letter-spacing:.16em;color:var(--mute)}
+.chip span{font:400 20px/1.05 var(--serif);white-space:nowrap}
+.chip i{font-style:normal;font-size:10.5px;color:var(--mute)}
+.chip.on{background:var(--plum);border-color:var(--plum);border-bottom-color:var(--dc,var(--plum));color:var(--ivory)}
+.chip.on b,.chip.on i{color:rgba(249,246,240,.8)}
+.chip.drop{outline:1px dashed var(--plum);outline-offset:2px}
+
+.dayhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:14px 0 4px;padding-bottom:18px;border-bottom:1px solid var(--hair)}
+.dh-top{display:flex;align-items:center;gap:10px}
+.dayhead h2{font:400 clamp(32px,8.5vw,42px)/1.04 var(--serif);letter-spacing:-.005em;margin-top:12px}
+.dayhead h2::first-letter{text-transform:uppercase}
+#daywalk{display:flex;align-items:center;gap:7px;margin-top:8px;color:var(--mute);font-size:12.5px}
+#daywalk:empty{display:none}
+.dayacts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.only-wide{display:none}
+
+/* ===== Bottoni, segmented ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border:1px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);
+  font:500 10.5px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background .3s,color .3s,border-color .3s}
+.btn:hover{background:var(--plum-soft);border-color:var(--plum);color:var(--plum)}
+.btn.pri{background:var(--plum);border-color:var(--plum);color:var(--ivory)}
+.btn.pri:hover{background:#7A3F55;border-color:#7A3F55;color:#fff}
+.btn.danger{border-color:transparent;color:var(--danger);text-decoration:underline;text-underline-offset:3px}
+.btn.danger:hover{background:transparent;color:var(--danger)}
+.btn:disabled{opacity:.5}
+.small{padding:8px 12px!important}
+.seg{display:flex;gap:2px;padding:2px;background:var(--chalk);border:1px solid var(--hair);border-radius:4px}
+.seg button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:3px;background:none;padding:10px;
+  font:500 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);transition:background .3s,color .3s}
+.seg button:hover{color:var(--plum)}
+.seg button.on{background:var(--plum);color:var(--ivory)}
+.viewtoggle{margin:2px 0 12px}
+
+/* ===== Lista + mappa ===== */
+.split{display:block}
+.split[data-view="list"] .mapcol{display:none}
+.split[data-view="map"] .listcol{display:none}
+.maptools{margin:2px 0 14px}
+.maphint{margin:12px 2px 0;font:400 17px/1.4 var(--script);color:var(--plum)}
+.dchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.dchip{display:inline-flex;align-items:center;border:1px solid var(--dc);background:var(--dc);color:#fff;border-radius:99px;padding:5px 11px;font:500 10.5px/1 var(--sans);letter-spacing:.1em}
+.dchip.off{background:transparent;color:var(--dc)}
+.dchip.none{opacity:.45}
+#mapslot{position:relative;background:var(--chalk);border:1px solid var(--hair);border-radius:4px;overflow:hidden}
+.mapbox{position:relative;width:100%;height:clamp(300px,calc(100vh - 560px),720px);height:clamp(300px,calc(100dvh - 560px),720px);
+  overflow:hidden;isolation:isolate;background:#E9E4DA}
+.mapnote{position:absolute;left:12px;right:12px;bottom:34px;z-index:1000;background:var(--chalk);border:1px solid var(--hair-2);border-radius:4px;
+  padding:9px 12px;font:500 12.5px/1.4 var(--sans);color:var(--ink);pointer-events:none}
+.nomap{height:100%;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mute);font-size:13.5px}
+@media (min-width:960px){
+  body.wide{--w:1240px}
+  .split{display:grid;grid-template-columns:minmax(340px,440px) 1fr;gap:32px;align-items:start}
+  .split .listcol,.split .mapcol{display:block!important}
+  .mapcol{position:sticky;top:18px}
+  .mapbox{height:clamp(320px,calc(100vh - 470px),900px)}
+  .viewtoggle{display:none}
+  .only-wide{display:inline-flex}
+  .fab:not(.home-fab){display:none}
+}
+
+/* ===== Leaflet: mappa calda, medaglioni prugna, popup ===== */
+.leaflet-container{font-family:var(--sans);background:#E9E4DA}
+.leaflet-tile-pane{filter:sepia(8%) brightness(101%) contrast(96%)}
+.pin{background:none;border:0}
+.pin b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pc);color:var(--ivory);border:2px solid var(--ivory);
+  box-shadow:0 1px 4px rgba(34,32,33,.38);transition:transform .2s,box-shadow .2s}
+.pin b i{font:600 16px/1 var(--serif);font-style:normal;font-variant-numeric:lining-nums}
+.pin.hl b{transform:scale(1.18);box-shadow:0 0 0 4px rgba(140,74,99,.22),0 1px 4px rgba(34,32,33,.38)}
+.leaflet-popup-content-wrapper{background:var(--chalk);color:var(--ink);border:1px solid var(--hair);border-radius:4px;box-shadow:0 8px 24px rgba(34,32,33,.16)}
+.leaflet-popup-tip{background:var(--chalk);box-shadow:none;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.leaflet-popup-content{margin:14px 16px;font-size:13.5px;line-height:1.45}
+.pp b{display:block;font:500 21px/1.1 var(--serif)}
+.pp-m{display:flex;align-items:center;gap:6px;color:var(--mute);margin:6px 0 12px;font:500 10px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.leaflet-control-attribution{font-size:10px;background:rgba(255,255,255,.85)!important}
+.leaflet-bar{border:1px solid var(--hair)!important;box-shadow:none;border-radius:4px;overflow:hidden}
+.leaflet-bar a{background:var(--chalk);color:var(--ink);border-bottom:1px solid var(--hair)}
+.leaflet-bar a:last-child{border-bottom:0}
+.leaflet-bar a:hover{background:var(--plum-soft);color:var(--plum)}
+.leaflet-tooltip{font:500 11px var(--sans);border-radius:3px;border-color:var(--hair);box-shadow:0 2px 8px rgba(34,32,33,.15)}
+
+/* ===== Tappe ===== */
+.stops{list-style:none;padding:0;margin-top:20px}
+.stop{display:grid;grid-template-columns:34px 1fr;gap:6px 16px;padding:18px 18px 12px}
+.stop.dragging{opacity:.45}
+.stop.over{outline:1px dashed var(--plum);outline-offset:3px}
+.stop.flash{animation:flash 1.8s ease-out}
+@keyframes flash{0%,35%{box-shadow:0 0 0 3px rgba(140,74,99,.3)}100%{box-shadow:0 0 0 0 rgba(140,74,99,0)}}
+.lead{display:flex;justify-content:center;padding-top:2px;cursor:pointer}
+.med{width:30px;height:30px;border-radius:50%;background:var(--dc,var(--plum));color:var(--ivory);border:2px solid var(--ivory);box-shadow:0 0 0 1px var(--dc,var(--plum));
+  display:grid;place-items:center;font:600 16px/1 var(--serif);transition:transform .3s}
+.lead:hover .med{transform:scale(1.08)}
+.med.nopin{background:var(--chalk);color:var(--mute);border-color:var(--chalk);box-shadow:0 0 0 1px var(--hair-2)}
+.body{min-width:0;cursor:pointer}
+.tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:2px;background:var(--cream);color:var(--ink);
+  font:500 10px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.tag.time{background:var(--plum-soft);color:var(--plum)}
+.tag.sage{background:var(--sage-soft);color:var(--sage)}
+.tag.ghost{background:transparent;border:1px dashed var(--hair-2);color:var(--mute)}
+.name{font:500 clamp(23px,6vw,27px)/1.15 var(--serif);overflow-wrap:anywhere}
+.note{white-space:pre-wrap;font-size:13.5px;line-height:1.6;color:var(--mute);margin-top:8px;overflow-wrap:anywhere}
+.maplink{display:inline-flex;align-items:flex-start;gap:6px;margin-top:10px;font:500 12px/1.4 var(--sans);color:var(--plum);text-decoration:none;
+  border-bottom:1px solid transparent;overflow-wrap:anywhere;transition:border-color .3s}
+.maplink:hover{border-bottom-color:var(--plum)}
+.maplink .ic{margin-top:1px}
+.acts{grid-column:1/-1;display:flex;gap:2px;justify-content:flex-end;border-top:1px solid var(--hair);padding-top:8px;margin-top:8px}
+.acts button{width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--mute);transition:background .3s,color .3s}
+.acts button:hover:not(:disabled){background:var(--plum-soft);color:var(--plum)}
+.acts button:disabled{opacity:.28;cursor:default}
+
+/* collegamento tra due tappe: linea tratteggiata, ovale "a piedi", link mezzi pubblici */
+.leg{position:relative;display:flex;justify-content:center;align-items:center;min-height:60px;padding:6px 0}
+.leg::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px dashed var(--hair-2)}
+.leg-in{position:relative;display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 14px;background:var(--ivory);padding:3px 12px}
+.walk.oval{border-color:var(--hair-2);background:var(--chalk);color:var(--ink);padding:5px 13px;font:500 12px/1.2 var(--sans);letter-spacing:.04em;text-transform:none}
+.walk .mute{font-size:12px}
+.tlink{display:inline-flex;align-items:center;gap:6px;color:var(--plum);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px;
+  font:500 10.5px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;transition:border-color .3s}
+.tlink:hover{border-bottom-color:var(--plum)}
+
+/* ===== Checklist ===== */
+.checks{list-style:none;padding:0}
+.check{display:flex;align-items:center;border-bottom:1px solid var(--hair)}
+.check:last-child{border-bottom:0}
+.tog{flex:1;display:flex;align-items:center;gap:14px;border:0;background:none;text-align:left;padding:12px 0;min-width:0}
+.cb{width:20px;height:20px;flex:none;border:1px solid var(--hair-2);border-radius:50%;display:grid;place-items:center;background:var(--chalk);color:var(--ivory);transition:background .3s,border-color .3s}
+.tog:hover .cb{border-color:var(--sage)}
+.check.done .cb{background:var(--sage);border-color:var(--sage)}
+.check.done .t{text-decoration:line-through;color:var(--mute)}
+.t{overflow-wrap:anywhere}
+.x{width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--mute);transition:background .3s,color .3s}
+.x:hover{background:var(--plum-soft);color:var(--plum)}
+.addform{display:flex;gap:8px;flex-wrap:wrap}
+.addform input[type=text],.addform input:not([type]){flex:1 1 160px}
+.addform select{flex:0 0 auto;width:auto}
+.addform input[type=number]{flex:0 0 110px}
+
+/* ===== Budget ===== */
+.total{font:300 clamp(46px,13vw,60px)/1 var(--serif);letter-spacing:-.02em;margin-top:12px}
+.bar{height:4px;border-radius:2px;background:var(--hair);overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:var(--sage);border-radius:2px}
+.bar.over i{background:var(--danger)}
+.catrow{display:grid;grid-template-columns:24px 1fr auto;gap:4px 12px;align-items:center;margin-top:16px}
+.catrow .bar{grid-column:2/-1;margin-top:2px;height:3px}
+.catrow .bar i{background:var(--c)}
+.catrow .ci{display:grid;place-items:center;color:var(--c)}
+.row2{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--hair);align-items:center}
+.row2:last-child{border-bottom:0}
+.row2 .l{min-width:0;display:flex;align-items:center;gap:10px;overflow-wrap:anywhere}
+.row2 .l .ic{color:var(--mute)}
+.row2 .r{font-weight:500;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.settings{display:flex;gap:12px}
+.settings>label{flex:1}
+
+/* ===== Barra schede e pulsante flottante ===== */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:4px;background:var(--chalk);border-top:1px solid var(--hair);
+  padding:4px max(8px,calc((100vw - 720px)/2)) calc(4px + env(safe-area-inset-bottom))}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;border-top:2px solid transparent;background:none;padding:8px 0 6px;
+  font:500 9.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);transition:color .3s}
+.tabbar button span{display:grid;place-items:center}
+.tabbar button:hover{color:var(--plum)}
+.tabbar button.on{color:var(--plum);border-top-color:var(--plum)}
+.fab{position:fixed;z-index:15;right:max(16px,calc((100vw - var(--w))/2 + 16px));bottom:calc(76px + env(safe-area-inset-bottom));
+  display:inline-flex;align-items:center;gap:8px;border:0;border-radius:99px;padding:14px 22px;background:var(--plum);color:var(--ivory);
+  font:500 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;box-shadow:0 8px 22px rgba(140,74,99,.3);transition:background .3s}
+.fab:hover{background:#7A3F55}
+.home-fab{bottom:calc(24px + env(safe-area-inset-bottom))}
+
+/* ===== Form ===== */
+.f{display:block;margin-bottom:16px;font:500 10px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+input,select,textarea{width:100%;margin-top:6px;padding:11px 13px;border:1px solid var(--hair);border-radius:4px;background:var(--chalk);color:var(--ink);
+  font:400 16px/1.4 var(--sans);letter-spacing:.01em;text-transform:none;transition:border-color .3s,box-shadow .3s}
+.addform input,.addform select{margin-top:0}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--plum);box-shadow:0 0 0 3px rgba(140,74,99,.14)}
+button:focus-visible,a:focus-visible{outline:2px solid rgba(140,74,99,.6);outline-offset:2px}
+.row{display:flex;gap:12px}.row>*{flex:1;min-width:0}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;letter-spacing:0;text-transform:none}
+.cat{position:relative;margin:0}
+.cat input{position:absolute;opacity:0;width:1px;height:1px}
+.cat span{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--hair);border-radius:4px;background:var(--chalk);
+  font:500 12px/1 var(--sans);letter-spacing:.04em;color:var(--ink);transition:background .3s,border-color .3s,color .3s}
+.cat:hover span{border-color:var(--hair-2)}
+.cat input:checked+span{background:var(--plum-soft);border-color:var(--plum);color:var(--plum)}
+.cat input:focus-visible+span{outline:2px solid rgba(140,74,99,.6);outline-offset:2px}
+
+.searchrow{display:flex;gap:8px;margin-top:6px;letter-spacing:0;text-transform:none}
+.searchrow input{flex:1;margin-top:0}
+.searchrow .btn{flex:none;padding:10px 14px}
+.geores{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px;letter-spacing:0;text-transform:none}
+.geores[hidden]{display:none}
+.geores button{width:100%;text-align:left;padding:10px 13px;border:1px solid var(--hair);border-radius:4px;background:var(--chalk);display:grid;gap:2px;transition:background .3s,border-color .3s}
+.geores button:hover{background:var(--plum-soft);border-color:var(--plum)}
+.geores b{font:500 19px/1.1 var(--serif);color:var(--ink)}
+.geores span{font:400 12px/1.4 var(--sans);color:var(--mute)}
+.geores .info{padding:6px 2px;font:400 17px/1.4 var(--script);color:var(--plum)}
+.minimap{height:230px;border:1px solid var(--hair);border-radius:4px;overflow:hidden;margin-top:10px;isolation:isolate;background:#E9E4DA}
+.pinrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;min-height:34px;font:400 12.5px/1.4 var(--sans);letter-spacing:.01em;text-transform:none;color:var(--ink)}
+.pinrow>span{display:inline-flex;align-items:center;gap:6px}
+.pinrow button[hidden]{display:none}
+
+/* ===== Finestre (bottom sheet su mobile) ===== */
+dialog{border:0;padding:0;background:transparent;width:100%;max-width:none;max-height:100%;margin:auto auto 0}
+dialog::backdrop{background:rgba(34,32,33,.45)}
+.sheet{background:var(--chalk);color:var(--ink);border:1px solid var(--hair);border-radius:10px 10px 0 0;box-shadow:0 -10px 40px rgba(34,32,33,.16);
+  padding:26px 20px calc(20px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;max-height:90vh;overflow:auto}
+.sheet h2{font:italic 300 38px/1 var(--serif);letter-spacing:-.01em;margin-bottom:20px}
+@media (min-width:600px){dialog{margin:auto}.sheet{border-radius:6px}}
+
+#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);
+  background:var(--ink);color:var(--ivory);padding:11px 18px;border-radius:4px;font:500 13px/1.4 var(--sans);max-width:90vw;text-align:center;
+  box-shadow:0 8px 24px rgba(34,32,33,.25);opacity:0;pointer-events:none;transition:.25s;z-index:2000}
+#toast.show{opacity:1;transform:translateX(-50%)}
+
+
+/* ===== Nei dintorni: suggerimenti curati ===== */
+.near{margin-top:36px}
+.near-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:16px 0 14px;border:0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);background:none;color:var(--ink)}
+.near-head>span:first-child{display:grid;gap:8px}
+.near-title{font:italic 300 clamp(27px,7vw,33px)/1.05 var(--serif);letter-spacing:-.005em}
+.near-head .chev{color:var(--mute);transition:transform .35s ease}
+.near-head[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.near-head:hover .chev{color:var(--plum)}
+.near-body{padding-top:18px}
+.near-ref{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;line-height:1.5;color:var(--mute);margin-bottom:14px}
+.near-ref .ic{margin-top:2px;color:var(--plum)}
+.near-ref b{color:var(--ink);font-weight:500}
+.near-filter{margin-bottom:16px}
+.near-filter button{flex-direction:column;gap:6px;padding:10px 6px;text-align:center;line-height:1.3;letter-spacing:.1em;font-size:9.5px}
+.near-list{list-style:none;padding:0;display:grid;gap:10px}
+.nc{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;padding:16px;background:var(--ivory);border:1px solid var(--hair);border-radius:4px;transition:border-color .45s ease,background .45s ease}
+.nc:hover,.nc.sel{border-color:var(--plum);background:#FBF8F3}
+.nc-ic{color:var(--plum);padding-top:3px;cursor:pointer}
+.nc-main{min-width:0;display:grid;gap:6px;cursor:pointer}
+.nc-name{font:500 22px/1.15 var(--serif);overflow-wrap:anywhere}
+.nc-meta{font:500 10px/1.6 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.nc-src{justify-self:start;font:500 10px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--plum);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s}
+.nc-src:hover{border-bottom-color:var(--plum)}
+.nc .btn{grid-column:2;justify-self:start;margin-top:8px}
+.near-msg{padding:18px 4px;text-align:center;color:var(--mute);font-size:13.5px;display:grid;gap:12px;justify-items:center}
+.near-msg .sig{font-size:20px}
+.near-foot{margin-top:14px;font-size:11.5px;color:var(--mute);text-align:center}
+.pin.ghost b{background:rgba(249,246,240,.75);color:var(--plum);border:1.5px dashed var(--plum);box-shadow:none;animation:ghostin .35s ease both}
+.pin.ghost b i{font-size:19px;font-weight:500}
+@keyframes ghostin{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+
+/* ===== Intestazione del viaggio con fotografia a piena larghezza ===== */
+.cover-trip{--cover-ov:linear-gradient(180deg,rgba(28,22,25,.45) 0%,rgba(28,22,25,.65) 100%);--cover-grad:linear-gradient(135deg,#8C4A63 0%,#5C2E40 100%);
+  color:#FAF8F5;border-bottom:0;min-height:300px;background-color:#5C2E40;
+  background-image:var(--cover-grad);background-size:cover;background-position:center}
+.cover-trip.has-photo{background-image:var(--cover-ov),var(--cover-img,none),var(--cover-grad);background-size:cover,cover,cover;background-position:center,center,center;background-repeat:no-repeat}
+.cover-trip::before{border-color:rgba(250,248,245,.38)}
+.cover-trip h1{color:#FAF8F5;text-shadow:0 1px 18px rgba(28,22,25,.35)}
+.cover-trip .deco{color:#FAF8F5}
+.cover-trip .oval{color:#FAF8F5;border-color:rgba(250,248,245,.85)}
+.cover-trip .sig{color:#FAF8F5;text-shadow:0 1px 10px rgba(28,22,25,.4)}
+.cover-trip .saved{color:#FAF8F5}
+.cover-trip .icon-btn{background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.38);color:#FAF8F5}
+.cover-trip .icon-btn:hover{background:rgba(255,255,255,.32);border-color:rgba(255,255,255,.7);color:#fff}
+.filebtn{position:relative;overflow:hidden;cursor:pointer;width:100%;margin-top:8px;padding:14px 16px}
+.filebtn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0;margin:0;padding:0;border:0}
+.cover-or{display:flex;align-items:center;gap:12px;margin:2px 0 14px;color:var(--mute);font:500 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.cover-or::before,.cover-or::after{content:"";flex:1;border-top:1px solid var(--hair)}
+.cover-credit{position:absolute;right:24px;bottom:16px;max-width:60%;margin:0;text-align:right;font:italic 400 13px/1.3 var(--serif);letter-spacing:.02em;color:#FAF8F5;text-shadow:0 1px 6px rgba(28,22,25,.7)}
+.cover-credit:empty{display:none}
+.cover-credit a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(250,248,245,.55)}
+.cover-credit a:hover{border-bottom-color:#FAF8F5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="file" accept="application/json,.json" hidden>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>window.L || document.write('<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"><\/script>');</script>
+<script>
+'use strict';
+
+/* ============ Costanti ============ */
+const KEY = 'pianificatore-viaggi.v1';
+/* Icone: tratto sottile "a penna stilografica", fill none, stroke 1.2, estremità arrotondate, currentColor */
+const ICONS = {
+  compass: '<circle cx="12" cy="12" r="9.2"/><path d="M15.6 8.5l-2 5.2-5.1 1.9 2-5.3z"/><path d="M12 2.6v1.1M12 20.3v1.1M2.7 12h1.1M20.2 12h1.1" opacity=".7"/>',
+  pin: '<path d="M12 21.3c-.4 0-5.8-5.6-5.8-10.2a5.9 5.9 0 0111.7-.2c0 4.6-5.4 10.4-5.9 10.4z"/><circle cx="12.1" cy="10.8" r="2.2"/>',
+  walk: '<path d="M8.4 3.6c1.6-.2 2.7 1.4 2.8 3.2.1 1.8-.5 3-1.6 3.4-1.3.4-2.4-.6-2.6-2.3-.2-1.9.2-4 1.4-4.3z"/><path d="M8.7 12.6c.7.4 1.7.3 2.3-.1M9.3 14.1c.2.8.3 1.5.1 2"/><path d="M15.4 8.2c1.4-.3 2.6 1 2.8 2.8.2 1.7-.4 3-1.5 3.4-1.2.4-2.3-.5-2.6-2.1-.3-1.8 0-3.8 1.3-4.1z" transform="translate(-.3 4.2)"/><path d="M15.8 19.6c.6.3 1.5.2 2-.2"/>',
+  bus: '<path d="M5.6 4.2c4.2-.5 8.6-.5 12.8 0 .8.1 1.2.7 1.2 1.5v10c0 .8-.5 1.4-1.3 1.5-4.2.4-8.2.4-12.4 0-.8-.1-1.3-.7-1.3-1.5v-10c0-.8.4-1.4 1-1.5z"/><path d="M4.5 10.6h15M7 19.3v1.6M17 19.3v1.6"/><circle cx="8" cy="14.6" r=".6"/><circle cx="16.1" cy="14.5" r=".6"/>',
+  train: '<path d="M6.5 3.6c3.6-.4 7.4-.4 11 0 .9.1 1.4.7 1.4 1.6v9.5c0 1-.7 1.8-1.6 1.9l1.7 2.6M6.4 16.7L4.7 19.3M5.1 14.7V5.3c0-.9.5-1.5 1.4-1.7"/><path d="M5.2 10.2h13.6"/><circle cx="8.4" cy="13.4" r=".7"/><circle cx="15.6" cy="13.3" r=".7"/><path d="M8.5 19.4h7"/>',
+  cup: '<path d="M4.6 9.2c4.7-.3 9.4-.3 12.6 0 .3 4.4-.6 8.4-3.2 9.6-2.5 1.1-6.2.2-7.5-2.8-.8-1.8-1.5-4.4-1.9-6.8z"/><path d="M17.3 10.1c2.4-.4 3.6.8 3.3 2.4-.3 1.7-1.8 2.7-3.9 2.8"/><path d="M8.5 3.6c-.6.9.6 1.7 0 2.6M12 3.2c-.6.9.6 1.9 0 2.9" opacity=".85"/>',
+  arch: '<path d="M4.2 20.7V9.6c0-4.3 3.4-6.9 7.8-6.9s7.8 2.6 7.8 6.9v11.1"/><path d="M8.6 20.7v-7.4c0-2.2 1.4-3.6 3.4-3.6s3.4 1.4 3.4 3.6v7.4"/><path d="M2.8 20.8h18.5"/>',
+  bed: '<path d="M3.2 6.2v13.3M3.2 15.6c5.6-.5 12.6-.6 17.6 0v3.9M20.8 15.6v-3c0-1.7-1-2.7-2.6-2.7h-6.3v5.7"/><circle cx="7.4" cy="11.6" r="2"/>',
+  camera: '<path d="M3.6 8.4c0-.9.6-1.6 1.5-1.7l2.1-.2 1.4-2.1c.2-.2.4-.3.7-.3h5.4c.3 0 .5.1.7.3l1.4 2.1 2.1.2c.9.1 1.5.8 1.5 1.7v8.2c0 .9-.6 1.6-1.5 1.7-4.2.4-8.8.4-13.1 0-.9-.1-1.5-.8-1.5-1.7z"/><circle cx="12" cy="12.4" r="3.4"/>',
+  bookmark: '<path d="M6.6 3.4c3.6-.3 7.2-.3 10.8 0 .5 0 .9.4.9.9v16.2l-6.3-4.4-6.3 4.4V4.3c0-.5.4-.9.9-.9z"/>',
+  bag: '<path d="M4.6 7.6c4.9-.5 9.9-.5 14.8 0 .8.1 1.4.7 1.4 1.5v8.6c0 .8-.6 1.5-1.4 1.6-4.9.5-9.9.5-14.8 0-.8-.1-1.4-.8-1.4-1.6V9.1c0-.8.6-1.4 1.4-1.5z"/><path d="M9 7.5V5.6c0-.8.6-1.4 1.4-1.4h3.2c.8 0 1.4.6 1.4 1.4v1.9M3.4 12.6h17.2"/>',
+  doc: '<path d="M6.4 3.4h7.2l4.4 4.4v11.9c0 .7-.5 1.2-1.2 1.2H6.4c-.7 0-1.2-.5-1.2-1.2V4.6c0-.7.5-1.2 1.2-1.2z"/><path d="M13.4 3.6v4.5h4.4M8.4 12.4h7.2M8.4 15.8h5"/>',
+  tick: '<path d="M5 12.7l4.3 4.5L19.2 6.9"/>',
+  pencil: '<path d="M4.4 19.8l.9-4.2L16.6 4.3c.6-.6 1.6-.6 2.2 0l.9.9c.6.6.6 1.6 0 2.2L8.4 18.8z"/><path d="M14.8 6.2l3 3M5.3 15.7l3 3"/>',
+  trash: '<path d="M4.2 6.6h15.6M9.2 6.5V4.8c0-.6.4-1 1-1h3.6c.6 0 1 .4 1 1v1.7"/><path d="M6.2 6.7l.8 12.6c.1.8.7 1.4 1.5 1.4h7c.8 0 1.4-.6 1.5-1.4l.8-12.6M10 10.4v6.4M14 10.4v6.4"/>',
+  star4: '<path d="M12 2.4c.6 4.7 2.9 7.8 9.4 9.6-6.5 1.8-8.8 4.9-9.4 9.6-.6-4.7-2.9-7.8-9.4-9.6C9.1 10.2 11.4 7.1 12 2.4z"/>',
+  arrowL: '<path d="M19.6 12H4.8M10.4 6.2L4.6 12l5.8 5.8"/>',
+  arrowU: '<path d="M12 19.4V4.8M6.2 10.4L12 4.6l5.8 5.8"/>',
+  arrowD: '<path d="M12 4.6v14.6M6.2 13.6L12 19.4l5.8-5.8"/>',
+  plus: '<path d="M12 4.6v14.8M4.6 12h14.8"/>',
+  close: '<path d="M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>',
+  download: '<path d="M12 3.6v11.6M7 10.6l5 5 5-5M4.6 19.6h14.8"/>',
+  upload: '<path d="M12 15.4V3.8M7 8.6l5-5 5 5M4.6 19.6h14.8"/>',
+  route: '<circle cx="6" cy="18.2" r="2.2"/><circle cx="18" cy="5.8" r="2.2"/><path d="M8.2 18.2h6.1c2 0 3-1.3 3-2.8s-1-2.8-3-2.8H9.6c-2 0-3-1.3-3-2.8s1-2.8 3-2.8h6.2"/>',
+  list: '<path d="M8.6 6.4h11.2M8.6 12h11.2M8.6 17.6h11.2"/><circle cx="4.6" cy="6.4" r=".8"/><circle cx="4.6" cy="12" r=".8"/><circle cx="4.6" cy="17.6" r=".8"/>',
+  map: '<path d="M3.6 6.4l5.4-2.2 6 2.2 5.4-2.2v13.4l-5.4 2.2-6-2.2-5.4 2.2z"/><path d="M9 4.2v13.4M15 6.4V20"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 6.6V12l3.6 2.2"/>',
+  search: '<circle cx="10.6" cy="10.6" r="6.4"/><path d="M15.4 15.4l5 5"/>',
+  reset: '<path d="M4.6 12a7.4 7.4 0 112.3 5.4M4.4 5.6v5.2h5.2"/>',
+  warn: '<path d="M12 4l9 15.6H3z"/><path d="M12 10v4.4M12 17.2v.1"/>',
+  calendar: '<path d="M5.4 5.6c4.4-.4 8.8-.4 13.2 0 .8.1 1.4.7 1.4 1.5v11.2c0 .8-.6 1.5-1.4 1.6-4.4.4-8.8.4-13.2 0-.8-.1-1.4-.8-1.4-1.6V7.1c0-.8.6-1.4 1.4-1.5z"/><path d="M4 10.2h16M8.2 3.4v3.6M15.8 3.4v3.6"/>',
+  coin: '<circle cx="12" cy="12" r="9"/><path d="M14.8 9c-.6-1-1.7-1.5-2.9-1.5-1.6 0-2.7.8-2.7 2 0 3 5.8 1.3 5.8 4.4 0 1.3-1.2 2.2-3 2.2-1.4 0-2.5-.6-3.2-1.7M12 6v1.5M12 16.6v1.5"/>',
+  leaf: '<path d="M5 19c-.6-7.4 3.2-13.2 14.6-14.4.4 7.6-3.6 13.6-11.4 13.8"/><path d="M5 19c3-5 6.4-8.4 10.6-10.8"/>',
+  chevD: '<path d="M6 9.6l6 6 6-6"/>',
+  plane: '<path d="M21 3.6L3.4 10.2c-.6.2-.6 1 0 1.2l6.4 2.2 2.2 6.4c.2.6 1 .6 1.2 0z"/><path d="M9.8 13.6L21 3.6"/>'
+};
+const ic = (n, s = 18, cls = '') =>
+  `<svg class="ic${cls ? ' ' + cls : ''}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[n]}</svg>`;
+
+const CATS = {
+  transport: { label: 'Trasporti',    icon: 'train' },
+  food:      { label: 'Cibo',         icon: 'cup' },
+  sights:    { label: 'Attrazioni',   icon: 'arch' },
+  stay:      { label: 'Alloggio',     icon: 'bed' },
+  shop:      { label: 'Tempo libero', icon: 'camera' },
+  other:     { label: 'Altro',        icon: 'bookmark' }
+};
+const GROUPS = { bag: 'Valigia', docs: 'Documenti', other: 'Altro' };
+const GROUP_ICON = { bag: 'bag', docs: 'doc', other: 'tick' };
+const CURRENCIES = ['EUR', 'USD', 'GBP', 'CHF', 'JPY', 'AUD', 'CAD'];
+const BASE_LIST = [
+  ['docs', 'Passaporto / carta d’identità'], ['docs', 'Biglietti e prenotazioni'],
+  ['docs', 'Assicurazione di viaggio'], ['docs', 'Carte di pagamento e contanti'],
+  ['bag', 'Caricabatterie e power bank'], ['bag', 'Adattatore per le prese'],
+  ['bag', 'Medicine personali'], ['bag', 'Articoli da toilette'],
+  ['bag', 'Abbigliamento adatto al meteo'], ['bag', 'Scarpe comode'],
+  ['other', 'Scaricare le mappe offline'], ['other', 'Avvisare la banca / controllare il roaming']
+];
+
+/* Servizi gratuiti (nessuna chiave API) */
+const TILE = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';   // CartoDB Positron (chiaro, desaturato)
+const ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>';
+const TILE_OPTS = { maxZoom: 20, subdomains: 'abcd', attribution: ATTR };
+const TILE_OSM = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';              // di riserva se CartoDB non risponde
+const NOMINATIM = 'https://nominatim.openstreetmap.org/search';
+const OSRM = 'https://routing.openstreetmap.de/routed-foot/route/v1/foot';   // profilo "a piedi"
+/* Prugna e antracite: i pin sono piccoli medaglioni. Nella vista "Tutti i giorni" ogni giorno ha il suo colore */
+const INK = '#222021', PLUM = '#8C4A63', ROSE = '#C27C93', IVORY = '#F9F6F0';
+const DAY_COLORS = ['#8C4A63', '#4F5D46', '#9A7B3B', '#4F6D8A', '#A8563F', '#6E5A8F', '#3F7F7A', '#8A6B45'];
+const dayColor = i => DAY_COLORS[((i % DAY_COLORS.length) + DAY_COLORS.length) % DAY_COLORS.length];
+const pinColor = di => ui.scope === 'all' ? dayColor(di) : PLUM;
+
+/* ============ Utilità ============ */
+const $ = s => document.querySelector(s);
+const app = $('#app'), dlg = $('#dlg');
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const utc = s => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+const toISO = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const todayISO = () => toISO(new Date());
+const fmt = (d, o) => new Intl.DateTimeFormat('it-IT', o).format(d);
+const isDate = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && toISO(pd(s)) === s;
+const diffDays = (a, b) => Math.round((utc(b) - utc(a)) / 864e5);
+const daysOf = t => Math.min(120, Math.max(1, diffDays(t.start, t.end) + 1));
+const dayDate = (t, i) => { const d = pd(t.start); d.setDate(d.getDate() + i); return d; };
+const money = (t, n) => {
+  try { return new Intl.NumberFormat('it-IT', { style: 'currency', currency: t.currency }).format(n); }
+  catch (e) { return n.toFixed(2) + ' ' + t.currency; }
+};
+const range = t => fmt(pd(t.start), { day: 'numeric', month: 'short' }) + ' – ' + fmt(pd(t.end), { day: 'numeric', month: 'short', year: 'numeric' });
+function status(t) {
+  const td = todayISO();
+  if (td < t.start) { const d = diffDays(td, t.start); return d === 1 ? 'Domani' : 'Tra ' + d + ' giorni'; }
+  return td <= t.end ? 'In corso' : 'Concluso';
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const isWide = () => window.matchMedia('(min-width:960px)').matches;
+const num = v => (v === null || v === undefined || v === '' || !Number.isFinite(Number(v))) ? null : Number(v);
+const hasPos = s => Number.isFinite(s.lat) && Number.isFinite(s.lng);
+
+/* ============ Dati: validazione, caricamento, salvataggio ============ */
+function sanitizeTrip(t) {
+  if (!t || typeof t !== 'object') return null;
+  const name = String(t.name || '').trim();
+  if (!name || !isDate(t.start) || !isDate(t.end) || t.end < t.start) return null;
+  const tr = {
+    id: String(t.id || uid()), name, start: t.start, end: t.end,
+    currency: CURRENCIES.includes(t.currency) ? t.currency : 'EUR',
+    limit: Number(t.limit) > 0 ? Number(t.limit) : 0,
+    center: null, cover: null, stops: [], checklist: [], budget: []
+  };
+  if (t.cover && typeof t.cover.url === 'string' && ['commons', 'curated', 'url', 'upload'].includes(t.cover.src) && t.cover.url.length < 1500000 &&
+      /^(https?:\/\/|data:image\/(jpeg|png|webp|gif);base64,)/i.test(t.cover.url))
+    tr.cover = { src: t.cover.src, url: t.cover.url, title: String(t.cover.title || '').slice(0, 120) };
+  if (t.center) {
+    const la = num(t.center.lat), ln = num(t.center.lng);
+    if (la !== null && ln !== null && Math.abs(la) <= 90 && Math.abs(ln) <= 180) tr.center = { lat: la, lng: ln };
+  }
+  const n = daysOf(tr);
+  for (const s of Array.isArray(t.stops) ? t.stops : []) {
+    if (!s || !String(s.name || '').trim()) continue;
+    let lat = num(s.lat), lng = num(s.lng);
+    if (lat === null || lng === null || Math.abs(lat) > 90 || Math.abs(lng) > 180) { lat = null; lng = null; }
+    tr.stops.push({
+      id: String(s.id || uid()),
+      day: Math.min(Math.max(parseInt(s.day, 10) || 0, 0), n - 1),
+      time: /^\d{2}:\d{2}$/.test(s.time) ? s.time : '',
+      name: String(s.name).trim(), cat: CATS[s.cat] ? s.cat : 'other',
+      place: String(s.place || '').trim(), note: String(s.note || ''),
+      cost: Number(s.cost) > 0 ? Number(s.cost) : 0,
+      lat, lng
+    });
+  }
+  for (const c of Array.isArray(t.checklist) ? t.checklist : []) {
+    if (!c || !String(c.text || '').trim()) continue;
+    tr.checklist.push({ id: String(c.id || uid()), text: String(c.text).trim(), group: GROUPS[c.group] ? c.group : 'other', done: !!c.done });
+  }
+  for (const b of Array.isArray(t.budget) ? t.budget : []) {
+    if (!b || !String(b.label || '').trim()) continue;
+    tr.budget.push({ id: String(b.id || uid()), label: String(b.label).trim(), cat: CATS[b.cat] ? b.cat : 'other', amount: Math.max(0, Number(b.amount) || 0) });
+  }
+  return tr;
+}
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) {
+      const d = JSON.parse(raw);
+      if (d && Array.isArray(d.trips)) return { trips: d.trips.map(sanitizeTrip).filter(Boolean), last: d.last || null };
+    }
+  } catch (e) { console.warn('Dati non leggibili', e); }
+  return { trips: [], last: null };
+}
+
+let storageOk = true, flashNext = false, flashTimer;
+function save(quiet) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ v: 2, trips: db.trips, last: ui.tripId }));
+    if (!quiet) flashNext = true;
+  } catch (e) {
+    if (storageOk) { storageOk = false; toast('Attenzione: salvataggio nel browser non disponibile: esporta il JSON per non perdere i dati'); }
+  }
+}
+
+/* ============ Stato ============ */
+const db = load();
+const ui = { tripId: null, tab: 'plan', day: 0, group: 'bag', focus: null, view: 'list', scope: 'day', hidden: new Set(),
+             nearOpen: true, nearFilter: 'culture', nearRef: null, lastAdded: null, nearHover: null, nearPin: null };
+const cur = () => db.trips.find(t => t.id === ui.tripId) || null;
+
+function openTrip(id) {
+  const t = db.trips.find(x => x.id === id);
+  if (!t) return;
+  ui.tripId = id; ui.tab = 'plan'; ui.view = 'list'; ui.scope = 'day'; ui.hidden = new Set();
+  ui.nearRef = null; ui.lastAdded = null; ui.nearHover = ui.nearPin = null;
+  const td = todayISO();
+  ui.day = (td >= t.start && td <= t.end) ? diffDays(t.start, td) : 0;
+  save(); render(); window.scrollTo(0, 0);
+}
+
+/* ============ Rete: Nominatim (ricerca luoghi) e OSRM (percorsi a piedi) ============ */
+/* Entrambi i servizi pubblici chiedono al massimo 1 richiesta al secondo: le mettiamo in coda. */
+function makeGate(ms) {
+  let next = 0;
+  return async () => { const now = Date.now(), at = Math.max(now, next); next = at + ms; if (at > now) await sleep(at - now); };
+}
+const geoGate = makeGate(1100), routeGate = makeGate(1000);
+
+async function fetchJSON(url, gate) {
+  await gate();
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 9000);
+  try {
+    const r = await fetch(url, { signal: ctl.signal });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.json();
+  } finally { clearTimeout(to); }
+}
+
+async function geocode(q, limit = 5) {
+  const j = await fetchJSON(`${NOMINATIM}?format=jsonv2&limit=${limit}&accept-language=it&q=${encodeURIComponent(q)}`, geoGate);
+  return (Array.isArray(j) ? j : []).map(x => ({
+    lat: Number(x.lat), lng: Number(x.lon),
+    name: x.name || String(x.display_name || '').split(',')[0],
+    label: String(x.display_name || '')
+  })).filter(x => Number.isFinite(x.lat) && Number.isFinite(x.lng));
+}
+
+/* Se il viaggio non ha ancora nessun pin, cerchiamo (una volta) la destinazione per centrare la mappa */
+const centerTried = new Set();
+async function ensureCenter(t) {
+  if (t.center || centerTried.has(t.id) || t.stops.some(hasPos)) return;
+  centerTried.add(t.id);
+  try {
+    const r = await geocode(t.name, 1);
+    if (r[0]) {
+      t.center = { lat: r[0].lat, lng: r[0].lng };
+      save(true);
+      if (cur() === t) syncMap();
+    }
+  } catch (e) { /* offline: la mappa resta sulla vista di default */ }
+}
+
+/* Tratte a piedi tra due tappe consecutive */
+const legCache = new Map(), legPending = new Map();
+const legKey = (a, b) => [a.lat, a.lng, b.lat, b.lng].map(n => n.toFixed(5)).join(',');
+function hav(a, b) {
+  const R = 6371000, r = Math.PI / 180;
+  const dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;
+  const x = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(x));
+}
+function legFallback(a, b) {           // stima in linea d'aria (+30%), a 4,8 km/h
+  const d = hav(a, b) * 1.3;
+  return { d, t: d / 1.33, coords: [[a.lat, a.lng], [b.lat, b.lng]], est: true, at: Date.now() };
+}
+function getLeg(a, b) {
+  const k = legKey(a, b), c = legCache.get(k);
+  if (c && (!c.est || Date.now() - c.at < 60000)) return Promise.resolve(c);
+  if (legPending.has(k)) return legPending.get(k);
+  const p = (async () => {
+    let res;
+    try {
+      const j = await fetchJSON(`${OSRM}/${a.lng},${a.lat};${b.lng},${b.lat}?overview=full&geometries=geojson`, routeGate);
+      const rt = j && j.routes && j.routes[0];
+      if (!j || j.code !== 'Ok' || !rt) throw new Error('nessun percorso');
+      res = { d: rt.distance, t: rt.duration, coords: rt.geometry.coordinates.map(p => [p[1], p[0]]), est: false, at: Date.now() };
+    } catch (e) { res = legFallback(a, b); }
+    legCache.set(k, res); legPending.delete(k);
+    return res;
+  })();
+  legPending.set(k, p);
+  return p;
+}
+
+const nf1 = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 1 });
+const fmtDist = m => m < 1000 ? Math.max(10, Math.round(m / 10) * 10) + ' m' : nf1.format(m / 1000) + ' km';
+function fmtDur(sec) {
+  const m = Math.max(1, Math.round(sec / 60));
+  if (m < 60) return m + ' min';
+  const h = Math.floor(m / 60), r = m % 60;
+  return h + ' h' + (r ? ' ' + String(r).padStart(2, '0') + ' min' : '');
+}
+const legText = c => `${c.est ? '≈ ' : ''}<b>${fmtDist(c.d)}</b> · ${fmtDur(c.t)}`;
+
+/* ============ Link a Google Maps ============ */
+const isUrl = s => /^https?:\/\//i.test(s);
+const stopQuery = (t, s) => (s.place && !isUrl(s.place)) ? s.place : s.name + ', ' + t.name;
+const pt = (t, s) => hasPos(s) ? s.lat + ',' + s.lng : stopQuery(t, s);
+function mapHref(t, s) {
+  if (s.place && isUrl(s.place)) return s.place;
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(pt(t, s));
+}
+function routeHref(t, stops) {
+  const pts = stops.filter(s => s.place || hasPos(s)).map(s => pt(t, s)).slice(0, 11);
+  if (pts.length < 2) return '';
+  const enc = encodeURIComponent;
+  let u = 'https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=' + enc(pts[0]) + '&destination=' + enc(pts[pts.length - 1]);
+  if (pts.length > 2) u += '&waypoints=' + pts.slice(1, -1).map(enc).join('%7C');
+  return u;
+}
+const transitHref = (t, a, b) =>
+  'https://www.google.com/maps/dir/?api=1&travelmode=transit&origin=' + encodeURIComponent(pt(t, a)) + '&destination=' + encodeURIComponent(pt(t, b));
+
+/* ============ Mappa principale (Leaflet) ============ */
+let mapEl = null, map = null, layerPins = null, layerRoutes = null, layerPreview = null, lastFit = '';
+const markers = new Map();
+
+function pinIcon(n, color) {            // medaglione rotondo con bordo avorio e numero in serif
+  return L.divIcon({
+    className: 'pin', html: `<b style="--pc:${color}"><i>${n}</i></b>`,
+    iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -17]
+  });
+}
+
+function mountMap(slot) {
+  if (!mapEl) { mapEl = document.createElement('div'); mapEl.className = 'mapbox'; }
+  slot.appendChild(mapEl);               // l'elemento è riutilizzato a ogni render: la mappa non si ricrea
+  if (map) return;
+  if (typeof L === 'undefined') {
+    mapEl.innerHTML = '<div class="nomap">La mappa non si è caricata.<br>Serve una connessione a internet: riprova ricaricando la pagina.<br>L’itinerario funziona comunque.</div>';
+    return;
+  }
+  map = L.map(mapEl, { attributionControl: false }).setView([45, 10], 4);
+  const tiles = L.tileLayer(TILE, TILE_OPTS).addTo(map);
+  L.control.attribution({ position: 'bottomleft' }).addTo(map);
+  // Diagnosi: se nessuna tessera arriva, prova OpenStreetMap; se fallisce ancora, spiega il problema sulla mappa
+  let ok = 0, bad = 0, swapped = false;
+  tiles.on('tileload', () => { ok++; setMapNote(''); });
+  tiles.on('tileerror', () => {
+    bad++;
+    if (ok === 0 && bad === 4 && !swapped) { swapped = true; tiles.setUrl(TILE_OSM); }
+    else if (ok === 0 && bad >= 8) setMapNote('Le tessere della mappa non si caricano. Controlla la connessione, disattiva ad blocker o VPN e ricarica la pagina.');
+  });
+  setTimeout(() => {
+    if (map && getComputedStyle(map.getPane('tilePane')).position !== 'absolute')
+      setMapNote('Lo stile di Leaflet non si è caricato, quindi la mappa non si vede. Controlla la connessione e ricarica la pagina.');
+  }, 1500);
+  layerRoutes = L.layerGroup().addTo(map);
+  layerPins = L.layerGroup().addTo(map);
+  layerPreview = L.layerGroup().addTo(map);
+}
+
+function setMapNote(msg) {
+  if (!mapEl) return;
+  let n = mapEl.querySelector('.mapnote');
+  if (!msg) { if (n) n.remove(); return; }
+  if (!n) { n = document.createElement('div'); n.className = 'mapnote'; mapEl.appendChild(n); }
+  n.textContent = msg;
+}
+
+function popupHtml(s, n) {
+  const c = CATS[s.cat];
+  return `<div class="pp"><b>${n}. ${esc(s.name)}</b><div class="pp-m">${ic(c.icon, 14)} ${c.label}${s.time ? ' · ' + s.time : ''}</div>` +
+         `<button class="btn small" type="button">Vedi nella lista</button></div>`;
+}
+
+/* Disegna i pin (solo giorno selezionato, oppure tutti i giorni colorati) e adatta lo zoom */
+function syncMap() {
+  const t = cur();
+  if (!map || !t) return;
+  map.invalidateSize({ animate: false });
+  layerPins.clearLayers(); layerRoutes.clearLayers(); markers.clear();
+  const n = daysOf(t);
+  const days = ui.scope === 'all' ? Array.from({ length: n }, (_, i) => i).filter(i => !ui.hidden.has(i)) : [ui.day];
+  const pts = [];
+  days.forEach(di => {
+    const color = pinColor(di), line = [];
+    t.stops.filter(s => s.day === di).forEach((s, i) => {
+      if (!hasPos(s)) return;
+      const ll = [s.lat, s.lng];
+      pts.push(ll); line.push(ll);
+      const m = L.marker(ll, { icon: pinIcon(i + 1, color), title: s.name, riseOnHover: true }).addTo(layerPins);
+      m.bindPopup(popupHtml(s, i + 1), { closeButton: false });
+      // i popup di Leaflet bloccano la propagazione dei click: colleghiamo il pulsante direttamente
+      m.on('popupopen', e => { const b = e.popup.getElement().querySelector('button'); if (b) b.onclick = () => reveal(s.id); });
+      markers.set(s.id, m);
+    });
+    if (ui.scope === 'all' && line.length > 1)
+      L.polyline(line, { color, weight: 2, opacity: .7, dashArray: '2 6', lineCap: 'round' }).addTo(layerRoutes);
+  });
+  const size = map.getSize();
+  const sig = [t.id, ui.scope, ui.scope === 'day' ? ui.day : [...ui.hidden].join('.'), pts.map(p => p.join(',')).join(';'),
+               t.center ? t.center.lat + ',' + t.center.lng : ''].join('|');
+  if (size.x > 0 && size.y > 0 && sig !== lastFit) {      // se la mappa è nascosta (vista Lista) si adatta quando compare
+    lastFit = sig;
+    if (pts.length > 1) map.fitBounds(L.latLngBounds(pts), { padding: [44, 44], maxZoom: 17, animate: false });
+    else if (pts.length === 1) map.setView(pts[0], 15, { animate: false });
+    else if (t.center) map.setView([t.center.lat, t.center.lng], 12, { animate: false });
+  }
+  drawPreview();
+}
+
+function drawLeg(leg) {                 // percorso a piedi: linea rosa sottile e continua (puntinata se è solo una stima)
+  if (!map) return;
+  L.polyline(leg.coords, { color: IVORY, weight: 6, opacity: .85, lineCap: 'round', lineJoin: 'round' }).addTo(layerRoutes);
+  L.polyline(leg.coords, leg.est
+    ? { color: ROSE, weight: 2.5, opacity: .95, dashArray: '2 7', lineCap: 'round' }
+    : { color: ROSE, weight: 2.5, opacity: 1, lineCap: 'round', lineJoin: 'round' }).addTo(layerRoutes);
+}
+
+function paintLeg(a, b, leg) {
+  const el = document.querySelector(`.leg[data-a="${a.id}"][data-b="${b.id}"] .walk`);
+  if (!el) return;
+  el.innerHTML = ic('walk', 16) + ' ' + legText(leg);
+  el.title = leg.est ? 'Stima in linea d’aria: il servizio di percorsi non ha risposto' : 'Percorso a piedi calcolato con OSRM / OpenStreetMap';
+}
+function paintTotal(tot) {
+  const el = $('#daywalk');
+  if (el && tot.n) el.innerHTML = `${ic('walk', 16)} <span>${tot.est ? '≈ ' : ''}${fmtDist(tot.d)} · ${fmtDur(tot.t)} a piedi in totale</span>`;
+}
+
+/* Calcola (o prende dalla cache) i percorsi a piedi tra le tappe consecutive del giorno selezionato */
+let legToken = 0;
+function loadLegs() {
+  const t = cur();
+  if (!t || ui.tab !== 'plan') return;
+  const token = ++legToken;
+  const stops = t.stops.filter(s => s.day === ui.day), color = dayColor(ui.day);
+  const tot = { d: 0, t: 0, n: 0, est: false }, jobs = [];
+  for (let i = 0; i < stops.length - 1; i++) {
+    const a = stops[i], b = stops[i + 1];
+    if (!hasPos(a) || !hasPos(b)) continue;
+    jobs.push(getLeg(a, b).then(leg => {
+      if (token !== legToken) return;
+      paintLeg(a, b, leg);
+      if (ui.scope === 'day') drawLeg(leg, color);
+      tot.d += leg.d; tot.t += leg.t; tot.n++; tot.est = tot.est || leg.est;
+    }));
+  }
+  Promise.all(jobs).then(() => { if (token === legToken) paintTotal(tot); });
+}
+
+/* Sincronizzazione lista e mappa */
+function locate(id) {
+  const t = cur(), s = t && t.stops.find(x => x.id === id);
+  if (!s) return;
+  if (!hasPos(s)) return toast('Questa tappa non ha un pin: modifica la tappa e cerca il luogo');
+  if (typeof L === 'undefined') return toast('Mappa non disponibile: serve la connessione a internet');
+  let rerender = ui.hidden.delete(s.day);
+  if (!isWide() && ui.view !== 'map') { ui.view = 'map'; rerender = true; }
+  if (s.day === ui.day) { ui.nearRef = id; ui.nearPin = ui.nearHover = null; }
+  if (rerender) render(); else loadNear();
+  setTimeout(() => {
+    const m = markers.get(id);
+    if (!m || !map) return;
+    map.invalidateSize({ animate: false });
+    map.flyTo(m.getLatLng(), Math.max(map.getZoom(), 16), { duration: .6 });
+    m.openPopup();
+  }, 60);
+}
+function reveal(id) {
+  const t = cur(), s = t && t.stops.find(x => x.id === id);
+  if (!s) return;
+  ui.day = s.day; ui.view = 'list'; render();
+  const el = document.querySelector(`.stop[data-id="${id}"]`);
+  if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1800); }
+}
+function highlight(e, on) {        // passando il mouse su una tappa si evidenzia il suo pin
+  const li = e.target.closest && e.target.closest('.stop');
+  if (!li) return;
+  const m = markers.get(li.dataset.id);
+  if (!m || !m.getElement()) return;
+  m.getElement().classList.toggle('hl', on);
+  m.setZIndexOffset(on ? 1000 : 0);
+}
+document.addEventListener('mouseover', e => highlight(e, true));
+document.addEventListener('mouseout', e => highlight(e, false));
+
+/* ============ Viste ============ */
+function render() {
+  const t = cur();
+  document.body.classList.toggle('wide', !!t && ui.tab === 'plan');
+  app.innerHTML = t ? tripView(t) : homeView();
+  const cv = $('.cover-trip');
+  if (cv && t) { applyCover(cv, t); ensureCover(t); }
+  document.title = t ? t.name + ' · Viaggi' : 'Pianificatore viaggi';
+  if (ui.focus) { const el = $(ui.focus); if (el) el.focus(); ui.focus = null; }
+  const on = $('.chip.on');
+  if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' });
+  const slot = $('#mapslot');
+  if (slot) { mountMap(slot); syncMap(); loadLegs(); ensureCenter(t); loadNear(); } else legToken++;
+  if (flashNext) {
+    flashNext = false;
+    const el = $('#saved');
+    if (el) { el.classList.add('show'); clearTimeout(flashTimer); flashTimer = setTimeout(() => { const e2 = $('#saved'); if (e2) e2.classList.remove('show'); }, 1400); }
+  }
+}
+
+/* ============ Nei dintorni: suggerimenti (Wikipedia Geosearch + Overpass / OpenStreetMap, senza chiavi API) ============ */
+const NEAR_FILTERS = {
+  culture: { label: 'Attrazioni e Cultura', icon: 'arch', cat: 'sights', radius: 1000 },
+  food:    { label: 'Caffè e Ristoranti',   icon: 'cup',  cat: 'food',   radius: 800 },
+  green:   { label: 'Parchi e Panorami',    icon: 'leaf', cat: 'sights', radius: 1000 }
+};
+const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+const OSM_KINDS = { cafe: 'Caffè', restaurant: 'Ristorante', bar: 'Bar', pub: 'Pub', ice_cream: 'Gelateria', fast_food: 'Street food',
+                    park: 'Parco', garden: 'Giardino', viewpoint: 'Punto panoramico' };
+const noGate = async () => {}, overpassGate = makeGate(1500);
+const nearCache = new Map();
+const nearKey = (s, f) => `${s.lat.toFixed(4)},${s.lng.toFixed(4)}|${f}`;
+
+async function nearWiki(s) {
+  const url = `https://it.wikipedia.org/w/api.php?action=query&list=geosearch&gscoord=${s.lat}%7C${s.lng}&gsradius=1000&gslimit=15&format=json&origin=*`;
+  const j = await fetchJSON(url, noGate);
+  return ((j && j.query && j.query.geosearch) || []).filter(x => Number.isFinite(x.lat) && Number.isFinite(x.lon)).map(x => ({
+    id: 'w' + x.pageid, src: 'wiki', srcLabel: 'Wikipedia', url: 'https://it.wikipedia.org/?curid=' + x.pageid,
+    name: x.title, kind: 'Luogo d’interesse', lat: x.lat, lng: x.lon, cat: 'sights'
+  }));
+}
+async function nearOsm(s, f) {
+  const at = `(around:${NEAR_FILTERS[f].radius},${s.lat},${s.lng})`;
+  const sel = f === 'food'
+    ? `nwr["amenity"~"^(cafe|restaurant|bar|pub|ice_cream|fast_food)$"]["name"]${at};`
+    : `nwr["leisure"~"^(park|garden)$"]["name"]${at};nwr["tourism"="viewpoint"]["name"]${at};`;
+  const q = `[out:json][timeout:15];(${sel});out center 60;`;
+  let err;
+  for (const ep of OVERPASS) {
+    try {
+      const j = await fetchJSON(ep + '?data=' + encodeURIComponent(q), overpassGate);
+      if (!j || !Array.isArray(j.elements)) throw new Error('risposta non valida');
+      return j.elements.map(e => {
+        const tg = e.tags || {}, lat = e.lat !== undefined ? e.lat : e.center && e.center.lat, lng = e.lon !== undefined ? e.lon : e.center && e.center.lon;
+        if (!tg.name || !Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+        return { id: 'o' + e.type[0] + e.id, src: 'osm', srcLabel: 'OpenStreetMap', url: `https://www.openstreetmap.org/${e.type}/${e.id}`,
+                 name: tg.name, kind: OSM_KINDS[tg.amenity || tg.leisure || tg.tourism] || 'Luogo', lat, lng, cat: NEAR_FILTERS[f].cat };
+      }).filter(Boolean);
+    } catch (e) { err = e; }
+  }
+  throw err;
+}
+
+/* Tappa di riferimento: quella scelta, altrimenti l'ultima inserita, altrimenti l'ultima del giorno con un pin */
+function nearRef(t) {
+  const st = t.stops.filter(s => s.day === ui.day && hasPos(s));
+  return st.find(s => s.id === ui.nearRef) || st.find(s => s.id === ui.lastAdded) || st[st.length - 1] || null;
+}
+const normName = x => String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+function currentNear(t) {
+  const ref = t && nearRef(t);
+  if (!ref) return { ref: null, state: 'none', items: [] };
+  const c = nearCache.get(nearKey(ref, ui.nearFilter));
+  if (!c) return { ref, state: 'loading', items: [] };
+  if (c.state !== 'ok') return { ref, state: c.state, items: [] };
+  const have = t.stops.map(s => ({ n: normName(s.name), lat: s.lat, lng: s.lng }));
+  const seen = new Set();
+  const items = c.items.map(it => ({ ...it, dist: hav(ref, it) })).filter(it => {
+    const n = normName(it.name);
+    if (!n || seen.has(n)) return false;
+    seen.add(n);
+    if (have.some(h => h.n && (h.n === n || (n.length > 4 && h.n.includes(n)) || (h.n.length > 4 && n.includes(h.n))))) return false;
+    if (have.some(h => hasPos(h) && hav(h, it) < 10)) return false;
+    return true;
+  }).sort((a, b) => a.dist - b.dist).slice(0, 8);
+  return { ref, state: 'ok', items };
+}
+function loadNear() {
+  const t = cur();
+  if (!t || ui.tab !== 'plan' || !ui.nearOpen) return;
+  const ref = nearRef(t);
+  if (!ref) return paintNear();
+  const f = ui.nearFilter, key = nearKey(ref, f), c = nearCache.get(key);
+  if (c && (c.state === 'loading' || (c.state === 'ok' && Date.now() - c.at < 1800000) || (c.state === 'err' && Date.now() - c.at < 60000))) return paintNear();
+  const entry = { state: 'loading', items: [], at: Date.now() };
+  nearCache.set(key, entry);
+  (f === 'culture' ? nearWiki(ref) : nearOsm(ref, f))
+    .then(items => { entry.state = 'ok'; entry.items = items; }, () => { entry.state = 'err'; })
+    .then(() => { entry.at = Date.now(); paintNear(); });
+  paintNear();
+}
+function nearInner(t) {
+  const head = `<button type="button" class="near-head" data-act="near-toggle" aria-expanded="${ui.nearOpen}"><span><span class="eyebrow plum">Nei dintorni</span><span class="near-title">Dintorni &amp; Suggerimenti curati</span></span>${ic('chevD', 18, 'chev')}</button>`;
+  if (!ui.nearOpen) return head;
+  const { ref, state, items } = currentNear(t), f = NEAR_FILTERS[ui.nearFilter];
+  if (!ref) return head + `<div class="near-body"><div class="near-msg"><span class="sig">Ancora nessun punto di partenza</span><span>Aggiungi una tappa con un pin sulla mappa e ti suggerisco cosa c’è intorno.</span></div></div>`;
+  const filters = `<div class="seg near-filter" role="group" aria-label="Cosa cercare nei dintorni">${Object.entries(NEAR_FILTERS).map(([k, v]) =>
+    `<button type="button" class="${k === ui.nearFilter ? 'on' : ''}" data-act="near-filter" data-f="${k}" aria-pressed="${k === ui.nearFilter}">${ic(v.icon, 18)}<span>${v.label}</span></button>`).join('')}</div>`;
+  let list;
+  if (state === 'loading') list = `<div class="near-msg"><span class="sig">Cerco nei dintorni…</span></div>`;
+  else if (state === 'err') list = `<div class="near-msg"><span>Non riesco a raggiungere il servizio (sei offline?).</span><button type="button" class="btn small" data-act="near-retry">${ic('reset', 16)} Riprova</button></div>`;
+  else if (!items.length) list = `<div class="near-msg"><span class="sig">Nulla di nuovo qui intorno</span><span>Nessun suggerimento entro ${fmtDist(f.radius)}: prova un’altra categoria.</span></div>`;
+  else list = `<ul class="near-list">${items.map(it => `<li class="nc${ui.nearPin && ui.nearPin.id === it.id ? ' sel' : ''}" data-nid="${esc(it.id)}">
+      <span class="nc-ic" data-act="near-show" data-nid="${esc(it.id)}" title="Mostra sulla mappa">${ic(f.icon, 18)}</span>
+      <div class="nc-main" data-act="near-show" data-nid="${esc(it.id)}">
+        <span class="nc-name">${esc(it.name)}</span>
+        <span class="nc-meta">${esc(it.kind)} · a ${fmtDist(it.dist)} · ~${fmtDur(it.dist * 1.3 / 1.33)} a piedi</span>
+        <a class="nc-src" href="${esc(it.url)}" target="_blank" rel="noopener">${it.srcLabel}</a>
+      </div>
+      <button type="button" class="btn small" data-act="near-add" data-nid="${esc(it.id)}">${ic('plus', 16)} Aggiungi al giorno</button></li>`).join('')}</ul>`;
+  return head + `<div class="near-body"><p class="near-ref">${ic('pin', 14)}<span>Intorno a <b>${esc(ref.name)}</b> · entro ${fmtDist(f.radius)}</span></p>${filters}${list}
+    <p class="near-foot">Fonti: Wikipedia e OpenStreetMap</p></div>`;
+}
+function paintNear() {
+  const el = $('#near'), t = cur();
+  if (el && t) el.innerHTML = nearInner(t);
+}
+
+/* Anteprima sulla mappa: pin traslucido tratteggiato + filo tratteggiato dalla tappa di riferimento */
+function drawPreview() {
+  if (!map || !layerPreview) return;
+  layerPreview.clearLayers();
+  const t = cur(), p = ui.nearHover || ui.nearPin;
+  if (!t || !p || !ui.nearOpen) return;
+  const ref = nearRef(t), ll = [p.lat, p.lng];
+  if (ref) L.polyline([[ref.lat, ref.lng], ll], { color: PLUM, weight: 1.5, opacity: .85, dashArray: '3 6', lineCap: 'round', interactive: false }).addTo(layerPreview);
+  L.marker(ll, { icon: L.divIcon({ className: 'pin ghost', html: '<b><i>+</i></b>', iconSize: [30, 30], iconAnchor: [15, 15] }),
+                 interactive: false, keyboard: false, zIndexOffset: 900 }).addTo(layerPreview);
+}
+document.addEventListener('mouseover', e => {
+  const li = e.target.closest && e.target.closest('.nc');
+  const id = li ? li.dataset.nid : null;
+  if ((ui.nearHover ? ui.nearHover.id : null) === id) return;
+  const t = cur();
+  ui.nearHover = id && t ? (currentNear(t).items.find(x => x.id === id) || null) : null;
+  drawPreview();
+  const h = ui.nearHover;
+  if (h && map && map.getBounds && map.panInside && !map.getBounds().contains([h.lat, h.lng])) map.panInside([h.lat, h.lng], { padding: [50, 50], animate: true });
+});
+function showNear(id) {
+  const t = cur(), it = t && currentNear(t).items.find(x => x.id === id);
+  if (!it) return;
+  ui.nearPin = ui.nearPin && ui.nearPin.id === id ? null : it;
+  ui.nearHover = null;
+  if (ui.nearPin && !isWide() && ui.view !== 'map') { ui.view = 'map'; render(); } else paintNear();
+  setTimeout(() => {
+    if (!map) return;
+    map.invalidateSize({ animate: false });
+    drawPreview();
+    const ref = nearRef(t);
+    if (ui.nearPin && ref) map.fitBounds(L.latLngBounds([[ref.lat, ref.lng], [it.lat, it.lng]]), { padding: [60, 60], maxZoom: 17 });
+  }, 60);
+}
+function addNear(id) {
+  const t = cur(), ref = t && nearRef(t), it = ref && currentNear(t).items.find(x => x.id === id);
+  if (!it) return;
+  const ns = { id: uid(), name: it.name, time: '', cat: it.cat, day: ref.day, place: '', cost: 0, note: '', lat: +it.lat.toFixed(6), lng: +it.lng.toFixed(6) };
+  t.stops.splice(t.stops.indexOf(ref) + 1, 0, ns);     // subito dopo la tappa di riferimento
+  ui.lastAdded = ns.id; ui.nearRef = ns.id; ui.nearPin = ui.nearHover = null;
+  save(); render();
+  toast(`Aggiunta dopo «${ref.name}»`);
+  const el = document.querySelector(`.stop[data-id="${ns.id}"]`);
+  if (el) { el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1800); }
+}
+
+/* ============ Foto dell'intestazione (Wikipedia, URL o file dal dispositivo) ============ */
+const coverTried = new Set();
+const titleCase = x => x.replace(/\p{L}[\p{L}'’]*/gu, w => w[0].toUpperCase() + w.slice(1).toLowerCase());
+/* Ricerca di una vera fotografia su Wikimedia Commons (niente stemmi, mappe, loghi o collage) */
+const COVER_BAD = /coat[_ ]of[_ ]arms|stemma|\bmaps?\b|mappa|flag|bandiera|logo|collage|montage|locator|location|diagram|\bplan\b|seal|emblem|icon|\b(1[0-8]\d\d|19[0-4]\d)\b|RP-P|LCCN|engraving|painting|drawing|lithograph|litograph|print\b/i;
+function pickCommons(j) {
+  const pages = Object.values((j && j.query && j.query.pages) || {});
+  const ok = pages.map(p => {
+    const ii = p.imageinfo && p.imageinfo[0], title = String(p.title || '').replace(/^File:/, '');
+    if (!ii || !ii.thumburl || !/^https:\/\//.test(ii.thumburl)) return null;
+    if (!/^image\/(jpeg|webp)$/.test(ii.mime || 'image/jpeg') || /\.(svg|png|gif|tiff?)$/i.test(title) || COVER_BAD.test(title)) return null;
+    const w = ii.thumbwidth || 0, h = ii.thumbheight || 0, ow = ii.width || w;
+    if (!(w > h) || w < 800 || ow < 800) return null;                   // solo orizzontali, almeno 800 px
+    const ratio = w / h;
+    let score = (ratio >= 1.4 && ratio <= 3.2 ? 2 : 0) + (/panoram|skyline|view|vista/i.test(title) ? 1.5 : 0) - (p.index || 0) * .05;
+    return { url: ii.thumburl, title, score };
+  }).filter(Boolean).sort((a, b) => b.score - a.score);
+  return ok[0] || null;
+}
+async function commonsImage(name) {
+  const base = name.split(',')[0].trim();
+  const alias = (cityPhoto(base) || {}).en;
+  const tries = [`${base} (panorama OR view OR skyline)`, base, ...(alias && normName(alias) !== normName(base) ? [`${alias} (panorama OR skyline)`] : [])];
+  for (const q of tries) {
+    const url = 'https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=' + encodeURIComponent(q + ' filetype:bitmap') +
+      '&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url%7Csize%7Cmime&iiurlwidth=1400&format=json&origin=*';
+    try {
+      const r = pickCommons(await fetchJSON(url, noGate));
+      if (r) return r;
+    } catch (e) { /* servizio lento o non raggiungibile */ }
+  }
+  return null;
+}
+
+/* Foto panoramiche curate (Wikimedia Commons) per le mete più comuni: usate se la ricerca fallisce o è lenta.
+   Per ogni città ci sono due file: viene usato il primo che si carica davvero. */
+const CITY_PHOTOS = [
+  { k: ['roma', 'rome'], en: 'Rome', f: ['Rome skyline panorama.jpg', 'Rome, Italy Skyline (5987189184).jpg'] },
+  { k: ['milano', 'milan'], en: 'Milan', f: ['Milan Cathedral from Piazza del Duomo.jpg', 'Milan Cathedral (Duomo di Milano).jpg'] },
+  { k: ['parigi', 'paris'], en: 'Paris', f: ['Paris skyline.jpg', 'Panorama of Paris from top of Arc de Triomphe.jpg'] },
+  { k: ['londra', 'london'], en: 'London', f: ['London skyline 2012 panorama.jpg', 'London Skyline.jpg'] },
+  { k: ['tokyo', 'tokio'], en: 'Tokyo', f: ['Tokyo Skyline.jpg', 'Minato City, Tokyo, Japan.jpg'] },
+  { k: ['new york', 'new york city', 'nyc'], en: 'New York', f: ['Skyline-New-York-City.jpg', 'NYC Manhattan Skyline.JPG'] },
+  { k: ['barcellona', 'barcelona'], en: 'Barcelona', f: ['Barcelona skyline.jpg', 'Barcelona Skyline as seen from Parc Güell.jpg'] },
+  { k: ['firenze', 'florence'], en: 'Florence', f: ['Panorama di Firenze.jpg', 'Panoramica Firenze.jpg'] },
+  { k: ['venezia', 'venice'], en: 'Venice', f: ['Venice banner Grand Canal panorama.jpg', 'Panorama of Canal Grande and Ponte di Rialto, Venice - September 2017.jpg'] },
+  { k: ['napoli', 'naples'], en: 'Naples', f: ['Naples, Italy, A view over Bay of Naples, Port of Naples and Mt. Vesuvius.jpg', 'Bay of Naples and Volcano Vesuvius - Italy - panoramio.jpg'] }
+];
+const cityPhoto = name => { const n = normName(String(name).split(',')[0]); return CITY_PHOTOS.find(c => c.k.includes(n)) || null; };
+const commonsFile = f => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(f.replace(/ /g, '_')) + '?width=1400';
+function probeImage(url, ms = 7000) {
+  return new Promise(res => {
+    const im = new Image(), to = setTimeout(() => { im.src = ''; res(false); }, ms);
+    im.onload = () => { clearTimeout(to); res(true); };
+    im.onerror = () => { clearTimeout(to); res(false); };
+    im.referrerPolicy = 'no-referrer'; im.src = url;
+  });
+}
+async function curatedImage(name) {
+  const c = cityPhoto(name);
+  if (!c) return null;
+  for (const f of c.f) { const u = commonsFile(f); if (await probeImage(u)) return { url: u, title: f }; }
+  return null;
+}
+async function findCover(name) {
+  const slow = new Promise(r => setTimeout(() => r(null), 6000));          // se Commons è lento si passa alle foto curate
+  const found = await Promise.race([commonsImage(name), slow]);
+  if (found) return { src: 'commons', ...found };
+  const cur = await curatedImage(name);
+  return cur ? { src: 'curated', ...cur } : null;
+}
+function applyCover(el, t) {
+  const c = t.cover;
+  el.classList.toggle('has-photo', !!c);
+  if (c) el.style.setProperty('--cover-img', 'url("' + c.url.replace(/["\\\r\n]/g, '') + '")');
+  else el.style.removeProperty('--cover-img');
+  const cr = el.querySelector('.cover-credit');
+  if (cr) cr.innerHTML = coverCredit(t);
+}
+/* Fonte della foto di copertina, mostrata in piccolo in basso a destra */
+function coverCredit(t) {
+  const c = t.cover;
+  if (!c) return '';
+  if (c.src === 'commons' || c.src === 'curated') {
+    const f = String(c.title || '').replace(/^File:/, '');
+    const link = f ? `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.replace(/ /g, '_'))}` : 'https://commons.wikimedia.org/';
+    return `Foto: <a href="${esc(link)}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
+  }
+  if (c.src === 'upload') return 'Immagine scelta da te';
+  let host = 'esterno';
+  try { host = new URL(c.url).hostname.replace(/^www\./, ''); } catch (e) { /* indirizzo non analizzabile */ }
+  return `Immagine da indirizzo esterno · ${esc(host)}`;
+}
+function paintCover(t) {
+  const el = $('.cover-trip'), c = cur();
+  if (el && c && c.id === t.id) applyCover(el, t);
+}
+function ensureCover(t) {
+  if (t.cover || coverTried.has(t.id)) return;
+  coverTried.add(t.id);
+  const id = t.id, nm = t.name;
+  findCover(nm).then(r => {
+    const tr = db.trips.find(x => x.id === id);
+    if (!r || !tr || tr.cover || tr.name !== nm) return;
+    tr.cover = { src: r.src, url: r.url, title: r.title };
+    save(true); paintCover(tr);
+  });
+}
+function trySave() {
+  try { localStorage.setItem(KEY, JSON.stringify({ v: 2, trips: db.trips, last: ui.tripId })); return true; } catch (e) { return false; }
+}
+function setCover(t, cover) {
+  const old = t.cover;
+  t.cover = cover;
+  if (!trySave()) { t.cover = old; toast('Immagine troppo grande per il salvataggio nel browser: scegline una più leggera'); return false; }
+  dlg.close(); flashNext = true; render();
+  return true;
+}
+function fileToJpeg(file) {
+  return new Promise((res, rej) => {
+    const u = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 1600 / img.width), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(u);
+      let q = .82, out = c.toDataURL('image/jpeg', q);
+      while (out.length > 900000 && q > .4) { q -= .1; out = c.toDataURL('image/jpeg', q); }
+      res(out);
+    };
+    img.onerror = () => { URL.revokeObjectURL(u); rej(new Error('immagine')); };
+    img.src = u;
+  });
+}
+function coverDialog(t) {
+  const c = t.cover;
+  openDlg(`<form data-form="cover" data-id="${t.id}">
+    <h2>Foto di copertina</h2>
+    <p class="mute" style="margin-bottom:18px">La cerco da sola su Wikimedia Commons. Qui puoi scegliere la tua.</p>
+    <div class="f">Dal tuo dispositivo
+      <label class="btn pri filebtn" id="coverlbl">${ic('upload', 16)} <span>Scegli una foto dalla libreria</span>
+        <input id="coverfile" type="file" accept="image/*" aria-label="Scegli una foto dalla libreria"></label>
+    </div>
+    <p class="cover-or"><span>oppure</span></p>
+    <label class="f">Indirizzo di un’immagine<input name="url" type="url" inputmode="url" placeholder="https://…" value="${c && c.src === 'url' ? esc(c.url) : ''}" autocomplete="off"></label>
+    <div class="actions" style="justify-content:flex-start;margin:0 0 6px">
+      <button class="btn" type="submit">Usa questo indirizzo</button>
+      <button type="button" class="btn" data-act="cover-auto">${ic('reset', 16)} Foto automatica</button>
+    </div>
+    <div class="actions"><button type="button" class="btn" data-act="close">Annulla</button></div></form>`);
+  $('#coverfile').addEventListener('change', async e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const lbl = $('#coverlbl span'); if (lbl) lbl.textContent = 'Carico la foto…';
+    try { setCover(t, { src: 'upload', url: await fileToJpeg(f), title: '' }); }
+    catch (err) { if (lbl) lbl.textContent = 'Scegli una foto dalla libreria'; toast('Non riesco a leggere questo formato: prova con un JPEG o PNG'); }
+    e.target.value = '';
+  });
+}
+
+/* Date brevi e viste */
+const shortDate = d => fmt(pd(d), { day: 'numeric', month: 'short' });
+const pad2 = n => String(n).padStart(2, '0');
+const iconBtn = (act, icon, label) => `<button class="icon-btn" data-act="${act}" aria-label="${label}" title="${label}">${ic(icon, 18)}</button>`;
+const savedTag = () => `<span class="saved" id="saved">${ic('tick', 14)} salvato</span>`;
+
+function homeView() {
+  const trips = [...db.trips].sort((a, b) => {
+    const ra = a.end < todayISO() ? 1 : 0, rb = b.end < todayISO() ? 1 : 0;
+    return ra - rb || a.start.localeCompare(b.start);
+  });
+  const cards = trips.map((t, i) => {
+    const done = t.checklist.filter(c => c.done).length, n = daysOf(t);
+    return `<li><button class="tripcard" data-act="open" data-id="${t.id}">
+      <span class="tc-no">${pad2(i + 1)}</span>
+      <span><span class="tc-title">${esc(t.name)}</span>
+      <span class="tc-meta">${shortDate(t.start)} – ${shortDate(t.end)} · ${n} ${n === 1 ? 'giorno' : 'giorni'} · ${t.stops.length} tappe · checklist ${done}/${t.checklist.length}</span></span>
+      <span class="oval">${status(t)}</span></button></li>`;
+  }).join('');
+  return `<header class="cover">
+      <div class="cover-bar">
+        <span class="eyebrow">Taccuino di viaggio</span><span class="sp"></span>
+        ${savedTag()}
+        ${iconBtn('import', 'upload', 'Importa da JSON')}
+        ${iconBtn('export-all', 'download', 'Esporta tutti i viaggi')}
+      </div>
+      <div class="cover-main">
+        <span class="deco">${ic('star4', 22)}</span>
+        <h1>I miei viaggi</h1>
+        <div class="cover-sub"><span class="oval">${db.trips.length} ${db.trips.length === 1 ? 'viaggio' : 'viaggi'}</span></div>
+        <p class="sig">pianifica con calma, parti leggero</p>
+      </div>
+    </header>
+    <main class="wrap">${trips.length ? `<ul class="list">${cards}</ul>` :
+      `<div class="empty"><span class="deco">${ic('compass', 40)}</span><p class="sig">Nessun viaggio ancora</p><p>Crea il primo e inizia a pianificare.</p></div>`}</main>
+    <button class="fab home-fab" data-act="new-trip">${ic('plus', 16)} Nuovo viaggio</button>`;
+}
+
+function tripView(t) {
+  const body = ui.tab === 'plan' ? planTab(t) : ui.tab === 'list' ? listTab(t) : budgetTab(t);
+  const tab = (k, icon, l) => `<button class="${ui.tab === k ? 'on' : ''}" data-act="tab" data-tab="${k}"><span>${ic(icon, 18)}</span>${l}</button>`;
+  const n = daysOf(t);
+  return `<header class="cover cover-trip">
+      <div class="cover-bar">
+        ${iconBtn('home', 'arrowL', 'Tutti i viaggi')}<span class="sp"></span>
+        ${savedTag()}
+        ${iconBtn('cover', 'camera', 'Cambia foto')}
+        ${iconBtn('edit-trip', 'pencil', 'Modifica viaggio')}
+        ${iconBtn('export-trip', 'download', 'Esporta questo viaggio')}
+      </div>
+      <div class="cover-main">
+        <span class="deco">${ic('star4', 22)}</span>
+        <h1>${esc(t.name)}</h1>
+        <div class="cover-sub"><span class="oval">${range(t)} · ${n} ${n === 1 ? 'giorno' : 'giorni'}</span></div>
+        <p class="sig">${status(t).toLowerCase()}</p>
+      </div>
+      <p class="cover-credit"></p>
+    </header>
+    <main class="wrap">${body}</main>
+    ${ui.tab === 'plan' ? `<button class="fab" data-act="add-stop">${ic('plus', 16)} Tappa</button>` : ''}
+    <nav class="tabbar">${tab('plan', 'calendar', 'Itinerario')}${tab('list', 'bag', 'Checklist')}${tab('budget', 'coin', 'Budget')}</nav>`;
+}
+
+function stopCard(t, s, i, len) {
+  const c = CATS[s.cat], pos = hasPos(s);
+  return `<li class="stop" draggable="true" data-id="${s.id}">
+      <div class="lead" data-act="locate" title="${pos ? 'Mostra sulla mappa' : 'Questa tappa non ha un pin'}">
+        <span class="med${pos ? '' : ' nopin'}">${i + 1}</span>
+      </div>
+      <div class="body" data-act="edit-stop">
+        <div class="tags"><span class="tag time">${s.time || '—'}</span><span class="tag">${ic(c.icon, 14)} ${c.label}</span>${s.cost ? `<span class="tag sage">${money(t, s.cost)}</span>` : ''}${pos ? '' : '<span class="tag ghost">senza pin</span>'}</div>
+        <div class="name">${esc(s.name)}</div>
+        ${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}
+        <a class="maplink" href="${esc(mapHref(t, s))}" target="_blank" rel="noopener">${ic('pin', 16)}<span>${s.place && !isUrl(s.place) ? esc(s.place) : (s.place ? 'Apri mappa' : (pos ? 'Apri in Google Maps' : 'Cerca sulla mappa'))}</span></a>
+      </div>
+      <div class="acts">
+        <button data-act="up" aria-label="Sposta su" ${i === 0 ? 'disabled' : ''}>${ic('arrowU', 16)}</button>
+        <button data-act="down" aria-label="Sposta giù" ${i === len - 1 ? 'disabled' : ''}>${ic('arrowD', 16)}</button>
+        <button data-act="near-explore" aria-label="Esplora dintorni" title="Esplora dintorni" ${pos ? '' : 'disabled'}>${ic('compass', 16)}</button>
+        <button data-act="edit-stop" aria-label="Modifica">${ic('pencil', 16)}</button>
+        <button data-act="del-stop" aria-label="Elimina">${ic('trash', 16)}</button>
+      </div></li>`;
+}
+
+function legRow(t, a, b) {
+  const both = hasPos(a) && hasPos(b), c = both ? legCache.get(legKey(a, b)) : null;
+  const walk = both ? (c ? ic('walk', 16) + ' ' + legText(c) : `<span class="mute">${ic('walk', 16)} calcolo il percorso…</span>`)
+                    : `<span class="mute">${ic('walk', 16)} percorso non calcolabile: manca un pin</span>`;
+  return `<li class="leg" data-a="${a.id}" data-b="${b.id}"><div class="leg-in">
+      <span class="walk oval">${walk}</span>
+      <a class="tlink transit" href="${esc(transitHref(t, a, b))}" target="_blank" rel="noopener" title="Apri Google Maps con i mezzi pubblici da «${esc(a.name)}» a «${esc(b.name)}»">${ic('bus', 16)} Mezzi pubblici</a>
+    </div></li>`;
+}
+
+function planTab(t) {
+  const n = daysOf(t);
+  if (ui.day >= n) ui.day = n - 1;
+  const chips = Array.from({ length: n }, (_, i) => {
+    const d = dayDate(t, i), c = t.stops.filter(s => s.day === i).length;
+    return `<button class="chip${i === ui.day ? ' on' : ''}" style="--dc:${dayColor(i)}" data-act="day" data-i="${i}" role="tab" aria-selected="${i === ui.day}">
+      <b>${fmt(d, { weekday: 'short' })}</b><span>${d.getDate()} ${fmt(d, { month: 'short' })}</span><i>${c ? c + (c === 1 ? ' tappa' : ' tappe') : '—'}</i></button>`;
+  }).join('');
+  const stops = t.stops.filter(s => s.day === ui.day);
+  const color = pinColor(ui.day);
+  const dayCost = stops.reduce((a, s) => a + s.cost, 0);
+  const route = routeHref(t, stops);
+  const items = stops.map((s, i) => stopCard(t, s, i, stops.length) + (i < stops.length - 1 ? legRow(t, s, stops[i + 1]) : '')).join('');
+
+  const posCount = stops.filter(hasPos).length;
+  let hint = '';
+  if (ui.scope === 'all') {
+    const total = t.stops.filter(hasPos).length;
+    hint = total ? `${total} ${total === 1 ? 'tappa con pin' : 'tappe con pin'} in tutto il viaggio · tocca un giorno per mostrarlo o nasconderlo`
+                 : 'Nessuna tappa ha ancora un pin: modifica una tappa e cerca il luogo.';
+  } else if (stops.length && !posCount) hint = 'Nessuna tappa di questo giorno ha un pin: modifica una tappa e cerca il luogo.';
+  else if (posCount < stops.length) hint = `${stops.length - posCount} ${stops.length - posCount === 1 ? 'tappa senza pin non compare' : 'tappe senza pin non compaiono'} sulla mappa.`;
+  const legend = ui.scope === 'all' ? `<div class="dchips">${Array.from({ length: n }, (_, i) => {
+      const c = t.stops.filter(s => s.day === i && hasPos(s)).length;
+      return `<button class="dchip${ui.hidden.has(i) ? ' off' : ''}${c ? '' : ' none'}" style="--dc:${dayColor(i)}" data-act="toggle-day" data-i="${i}" aria-pressed="${!ui.hidden.has(i)}">G${i + 1} · ${c}</button>`;
+    }).join('')}</div>` : '';
+
+  return `<div class="chips" role="tablist">${chips}</div>
+    <div class="seg viewtoggle" role="group" aria-label="Vista">
+      <button class="${ui.view === 'list' ? 'on' : ''}" data-act="view" data-v="list" aria-pressed="${ui.view === 'list'}">${ic('list', 16)} Lista</button>
+      <button class="${ui.view === 'map' ? 'on' : ''}" data-act="view" data-v="map" aria-pressed="${ui.view === 'map'}">${ic('compass', 16)} Mappa</button>
+    </div>
+    <div class="split" data-view="${ui.view}">
+      <section class="listcol">
+        <div class="dayhead">
+          <div>
+            <div class="dh-top"><span class="eyebrow plum">Giorno ${ui.day + 1}</span>${dayCost ? `<span class="tag sage">${money(t, dayCost)}</span>` : ''}<span class="deco">${ic('star4', 14)}</span></div>
+            <h2>${fmt(dayDate(t, ui.day), { weekday: 'long', day: 'numeric', month: 'long' })}</h2>
+            <p id="daywalk"></p>
+          </div>
+          <div class="dayacts">
+            <button class="btn pri small only-wide" data-act="add-stop">${ic('plus', 16)} Tappa</button>
+            ${stops.length > 1 ? `<button class="btn small" data-act="sort">${ic('clock', 16)} Ordina per ora</button>` : ''}
+            ${route ? `<a class="btn small" href="${esc(route)}" target="_blank" rel="noopener">${ic('route', 16)} Percorso</a>` : ''}
+          </div>
+        </div>
+        ${stops.length ? `<ul class="stops" style="--dc:${color}">${items}</ul>` :
+          `<div class="empty"><span class="deco">${ic('compass', 36)}</span><p class="sig">Giornata ancora libera</p><p>Nessuna tappa per questo giorno.</p><button class="btn pri" data-act="add-stop">Aggiungi la prima tappa</button></div>`}
+        <section class="near" id="near">${nearInner(t)}</section>
+      </section>
+      <section class="mapcol">
+        <div class="maptools">
+          <div class="seg" role="group" aria-label="Pin da mostrare">
+            <button class="${ui.scope === 'day' ? 'on' : ''}" data-act="scope" data-s="day" aria-pressed="${ui.scope === 'day'}">Giorno ${ui.day + 1}</button>
+            <button class="${ui.scope === 'all' ? 'on' : ''}" data-act="scope" data-s="all" aria-pressed="${ui.scope === 'all'}">Tutti i giorni</button>
+          </div>
+          ${legend}
+        </div>
+        <div id="mapslot"></div>
+        ${hint ? `<p class="maphint">${hint}</p>` : ''}
+      </section>
+    </div>`;
+}
+
+function listTab(t) {
+  const total = t.checklist.length, done = t.checklist.filter(i => i.done).length;
+  const pct = total ? Math.round(done / total * 100) : 0;
+  const groups = Object.entries(GROUPS).map(([k, label]) => {
+    const items = t.checklist.filter(i => i.group === k);
+    if (!items.length) return '';
+    return `<section class="card"><h3 class="sect">${ic(GROUP_ICON[k], 16)} ${label}</h3><ul class="checks">${items.map(i =>
+      `<li class="check${i.done ? ' done' : ''}" data-id="${i.id}">
+        <button class="tog" data-act="toggle" aria-pressed="${i.done}"><span class="cb">${i.done ? ic('tick', 12) : ''}</span><span class="t">${esc(i.text)}</span></button>
+        <button class="x" data-act="del-check" aria-label="Elimina">${ic('close', 16)}</button></li>`).join('')}</ul></section>`;
+  }).join('');
+  const opts = Object.entries(GROUPS).map(([k, l]) => `<option value="${k}"${ui.group === k ? ' selected' : ''}>${l}</option>`).join('');
+  return `<div class="card"><div class="between"><h2>Pronto per partire?</h2><span class="mute">${done}/${total}</span></div>
+      <div class="bar"><i style="width:${pct}%"></i></div></div>
+    <form class="card addform" data-form="check">
+      <input id="newcheck" name="text" type="text" placeholder="Aggiungi elemento…" maxlength="100" autocomplete="off" required>
+      <select name="group" aria-label="Gruppo">${opts}</select>
+      <button class="btn pri">Aggiungi</button>
+    </form>
+    ${groups || `<div class="empty"><span class="deco">${ic('bag', 36)}</span><p class="sig">Valigia ancora vuota</p><p>La checklist è vuota.</p></div>`}
+    <div class="center">
+      ${total === 0 ? `<button class="btn" data-act="base-list">${ic('star4', 16)} Aggiungi lista base</button>` : ''}
+      ${done > 0 ? `<button class="btn" data-act="reset-checks">${ic('reset', 16)} Deseleziona tutto</button>` : ''}
+    </div>`;
+}
+
+function budgetTab(t) {
+  const rows = [];
+  t.stops.forEach(s => { if (s.cost > 0) rows.push({ cat: s.cat, amount: s.cost }); });
+  t.budget.forEach(b => rows.push({ cat: b.cat, amount: b.amount }));
+  const total = rows.reduce((a, r) => a + r.amount, 0);
+  const by = {};
+  rows.forEach(r => { by[r.cat] = (by[r.cat] || 0) + r.amount; });
+  const cats = Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, v]) =>
+    `<div class="catrow" style="--c:var(--${k})"><span class="ci">${ic(CATS[k].icon, 18)}</span><span>${CATS[k].label}</span><b>${money(t, v)}</b>
+      <div class="bar"><i style="width:${total ? Math.round(v / total * 100) : 0}%"></i></div></div>`).join('');
+  const over = t.limit > 0 && total > t.limit;
+  const limitBlock = t.limit > 0 ? `<div class="bar${over ? ' over' : ''}"><i style="width:${Math.min(100, Math.round(total / t.limit * 100))}%"></i></div>
+      <p class="mute" style="margin-top:8px">${over ? 'Oltre il budget di ' + money(t, total - t.limit) : 'Ancora disponibili ' + money(t, t.limit - total)} (su ${money(t, t.limit)})</p>` : '';
+  const stopRows = t.stops.filter(s => s.cost > 0).map(s =>
+    `<div class="row2"><span class="l">${ic(CATS[s.cat].icon, 16)} <span>${esc(s.name)} <span class="mute">· G${s.day + 1}</span></span></span><span class="r">${money(t, s.cost)}</span></div>`).join('');
+  const extraRows = t.budget.map(b =>
+    `<div class="row2" data-id="${b.id}"><span class="l">${ic(CATS[b.cat].icon, 16)} <span>${esc(b.label)}</span></span>
+      <span class="r">${money(t, b.amount)}<button class="x" data-act="del-exp" aria-label="Elimina">${ic('close', 16)}</button></span></div>`).join('');
+  const catOpts = Object.entries(CATS).map(([k, c]) => `<option value="${k}">${c.label}</option>`).join('');
+  const curOpts = CURRENCIES.map(c => `<option${c === t.currency ? ' selected' : ''}>${c}</option>`).join('');
+  return `<div class="card"><span class="eyebrow plum">Spesa prevista totale</span><div class="total">${money(t, total)}</div>${limitBlock}${cats}</div>
+    <div class="card"><div class="settings">
+      <label class="f">Valuta<select data-change="currency">${curOpts}</select></label>
+      <label class="f">Budget massimo (facoltativo)<input type="number" inputmode="decimal" min="0" step="1" data-change="limit" value="${t.limit || ''}" placeholder="Nessun limite"></label>
+    </div></div>
+    <form class="card addform" data-form="expense">
+      <input id="explabel" name="label" type="text" placeholder="Voce di spesa (es. volo)" maxlength="80" autocomplete="off" required>
+      <select name="cat" aria-label="Categoria">${catOpts}</select>
+      <input name="amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Importo" required>
+      <button class="btn pri">Aggiungi</button>
+    </form>
+    ${t.budget.length ? `<section class="card"><h3 class="sect">${ic('coin', 16)} Altre spese</h3>${extraRows}</section>` : ''}
+    ${stopRows ? `<section class="card"><h3 class="sect">${ic('pin', 16)} Costi indicati nelle tappe</h3>${stopRows}</section>` : ''}
+    ${(!t.budget.length && !stopRows) ? '<p class="empty">Aggiungi spese qui sopra oppure inserisci il costo previsto nelle singole tappe.</p>' : ''}`;
+}
+
+/* ============ Finestre di dialogo ============ */
+let dm = null;                       // mini-mappa della finestra "tappa"
+function destroyMini() { if (dm) { try { dm.map.remove(); } catch (e) { /* già rimossa */ } dm = null; } }
+function openDlg(html) {
+  destroyMini();
+  if (dlg.open) dlg.close();
+  dlg.innerHTML = `<div class="sheet">${html}</div>`;
+  dlg.showModal();
+}
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener('close', () => { if (!dlg.open) destroyMini(); });
+
+function tripDialog(t) {
+  const s = t ? t.start : todayISO();
+  const e = t ? t.end : toISO(new Date(Date.now() + 2 * 864e5));
+  openDlg(`<form data-form="trip">
+    <h2>${t ? 'Modifica viaggio' : 'Nuovo viaggio'}</h2>
+    <label class="f">Destinazione<input name="name" required maxlength="80" value="${esc(t ? t.name : '')}" placeholder="Es. Lisbona" autocomplete="off"></label>
+    <div class="row">
+      <label class="f">Inizio<input type="date" name="start" required value="${s}"></label>
+      <label class="f">Fine<input type="date" name="end" required value="${e}" min="${s}"></label>
+    </div>
+    <div class="actions">
+      ${t ? '<button type="button" class="btn danger" data-act="del-trip">Elimina viaggio</button>' : ''}
+      <button type="button" class="btn" data-act="close">Annulla</button>
+      <button class="btn pri">${t ? 'Salva' : 'Crea viaggio'}</button>
+    </div></form>`);
+  const f = dlg.querySelector('form');
+  f.start.addEventListener('change', () => { f.end.min = f.start.value; if (f.end.value < f.start.value) f.end.value = f.start.value; });
+}
+
+function stopDialog(id) {
+  const t = cur();
+  const s = id ? t.stops.find(x => x.id === id) : null;
+  const v = s || { name: '', time: '', cat: 'sights', day: ui.day, place: '', cost: '', note: '', lat: null, lng: null };
+  const n = daysOf(t);
+  const days = Array.from({ length: n }, (_, i) =>
+    `<option value="${i}"${i === v.day ? ' selected' : ''}>Giorno ${i + 1} · ${fmt(dayDate(t, i), { weekday: 'short', day: 'numeric', month: 'short' })}</option>`).join('');
+  const cats = Object.entries(CATS).map(([k, c]) =>
+    `<label class="cat"><input type="radio" name="cat" value="${k}"${k === v.cat ? ' checked' : ''}><span>${ic(c.icon, 16)} ${c.label}</span></label>`).join('');
+  openDlg(`<form data-form="stop" data-id="${id || ''}">
+    <h2>${s ? 'Modifica tappa' : 'Nuova tappa'}</h2>
+    <label class="f">Nome del luogo<input name="name" required maxlength="120" value="${esc(v.name)}" placeholder="Es. Torre di Belém" autocomplete="off"></label>
+    <div class="f">Posizione sulla mappa
+      <div class="searchrow">
+        <input id="geoq" type="text" placeholder="Cerca luogo o indirizzo…" autocomplete="off" enterkeyhint="search" aria-label="Cerca luogo o indirizzo">
+        <button type="button" class="btn" id="geobtn">${ic('search', 16)} Cerca</button>
+      </div>
+      <ul class="geores" id="geores" hidden></ul>
+      <div id="minimap" class="minimap"></div>
+      <div class="pinrow"><span id="pinstatus"></span><button type="button" class="btn danger small" id="pinclear" hidden>Rimuovi pin</button></div>
+      <input type="hidden" name="lat" value="${v.lat ?? ''}"><input type="hidden" name="lng" value="${v.lng ?? ''}">
+    </div>
+    <div class="row">
+      <label class="f">Orario<input type="time" name="time" value="${esc(v.time)}"></label>
+      <label class="f">Giorno<select name="day">${days}</select></label>
+    </div>
+    <div class="f">Categoria<div class="cats">${cats}</div></div>
+    <label class="f">Indirizzo o link mappa<input name="place" value="${esc(v.place)}" placeholder="Via, città… oppure link di Google Maps"></label>
+    <label class="f">Costo previsto (facoltativo)<input name="cost" type="number" inputmode="decimal" min="0" step="0.01" value="${v.cost || ''}" placeholder="0"></label>
+    <label class="f">Note<textarea name="note" rows="3" placeholder="Prenotazione, codici, consigli…">${esc(v.note)}</textarea></label>
+    <div class="actions">
+      <button type="button" class="btn" data-act="close">Annulla</button>
+      <button class="btn pri">Salva</button>
+    </div></form>`);
+  setupStopMap(dlg.querySelector('form'), t, s);
+}
+
+/* Ricerca (Nominatim) + clic/trascinamento sulla mini-mappa per posizionare il pin della tappa */
+function initialView(t, s, day) {
+  if (s && hasPos(s)) return { c: [s.lat, s.lng], z: 16 };
+  const same = t.stops.filter(x => x.day === day && hasPos(x));
+  const pts = same.length ? same : t.stops.filter(hasPos);
+  if (pts.length) return { bounds: pts.map(p => [p.lat, p.lng]) };
+  if (t.center) return { c: [t.center.lat, t.center.lng], z: 12 };
+  return { c: [45, 10], z: 4 };
+}
+
+function setupStopMap(f, t, s) {
+  const E = f.elements, box = f.querySelector('#minimap'), statusEl = f.querySelector('#pinstatus'),
+        clr = f.querySelector('#pinclear'), geoq = f.querySelector('#geoq'), btn = f.querySelector('#geobtn'), res = f.querySelector('#geores');
+  const dayNow = () => parseInt(E.day.value, 10) || 0;
+  const numNow = () => {
+    const d = dayNow(), all = t.stops.filter(x => x.day === d);
+    return s && s.day === d ? all.indexOf(s) + 1 : all.length + 1;
+  };
+  const icon = () => pinIcon(numNow(), PLUM);
+  const showStatus = () => {
+    const has = E.lat.value !== '' && E.lng.value !== '';
+    statusEl.innerHTML = has ? `${ic('pin', 16)} Pin impostato (${(+E.lat.value).toFixed(5)}, ${(+E.lng.value).toFixed(5)})`
+                               : 'Nessun pin: cerca un luogo oppure tocca la mappa.';
+    clr.hidden = !has;
+  };
+  function setPin(lat, lng, fly) {
+    E.lat.value = lat.toFixed(6); E.lng.value = lng.toFixed(6);
+    if (dm) {
+      if (!dm.marker) {
+        dm.marker = L.marker([lat, lng], { icon: icon(), draggable: true }).addTo(dm.map);
+        dm.marker.on('dragend', () => { const p = dm.marker.getLatLng(); setPin(p.lat, p.lng, false); });
+      } else dm.marker.setLatLng([lat, lng]);
+      if (fly) dm.map.flyTo([lat, lng], Math.max(dm.map.getZoom(), 16), { duration: .5 });
+    }
+    showStatus();
+  }
+  function clearPin() {
+    E.lat.value = ''; E.lng.value = '';
+    if (dm && dm.marker) { dm.map.removeLayer(dm.marker); dm.marker = null; }
+    showStatus();
+  }
+
+  if (typeof L !== 'undefined') {
+    const m = L.map(box).setView([45, 10], 4);
+    L.tileLayer(TILE, TILE_OPTS).addTo(m);
+    dm = { map: m, marker: null };
+    t.stops.filter(x => x.day === dayNow() && hasPos(x) && (!s || x.id !== s.id)).forEach(x =>
+      L.circleMarker([x.lat, x.lng], { radius: 6, color: IVORY, weight: 2, fillColor: '#4F5D46', fillOpacity: 1 }).addTo(m).bindTooltip(x.name));
+    m.invalidateSize({ animate: false });
+    const v = initialView(t, s, dayNow());
+    if (v.bounds) m.fitBounds(v.bounds, { padding: [30, 30], maxZoom: 15, animate: false }); else m.setView(v.c, v.z, { animate: false });
+    m.on('click', e => setPin(e.latlng.lat, e.latlng.lng, false));
+    if (s && hasPos(s)) setPin(s.lat, s.lng, false);
+    E.day.addEventListener('change', () => { if (dm && dm.marker) dm.marker.setIcon(icon()); });
+    setTimeout(() => { if (dm && dm.map === m) m.invalidateSize({ animate: false }); }, 200);
+  } else {
+    box.innerHTML = '<div class="nomap">Mappa non disponibile (serve internet).<br>Puoi comunque cercare un luogo qui sopra.</div>';
+  }
+  showStatus();
+
+  let results = [];
+  async function runSearch() {
+    const q = geoq.value.trim() || E.name.value.trim();
+    if (!q) { geoq.focus(); return; }
+    btn.disabled = true; res.hidden = false;
+    res.innerHTML = '<li class="info">Cerco…</li>';
+    try {
+      let r = await geocode(q + ', ' + t.name);        // prima cerchiamo vicino alla destinazione del viaggio
+      if (!r.length) r = await geocode(q);              // poi ovunque
+      results = r;
+      res.innerHTML = r.length
+        ? r.map((x, i) => `<li><button type="button" data-i="${i}"><b>${esc(x.name)}</b><span>${esc(x.label.length > 110 ? x.label.slice(0, 107) + '…' : x.label)}</span></button></li>`).join('')
+        : '<li class="info">Nessun risultato. Prova con un nome diverso, aggiungi la città, oppure tocca la mappa.</li>';
+    } catch (e) {
+      res.innerHTML = '<li class="info">Ricerca non disponibile (sei offline?). Puoi toccare la mappa per posizionare il pin.</li>';
+    }
+    btn.disabled = false;
+  }
+  btn.addEventListener('click', runSearch);
+  geoq.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); runSearch(); } });
+  clr.addEventListener('click', clearPin);
+  res.addEventListener('click', e => {
+    const b = e.target.closest('button[data-i]');
+    if (!b) return;
+    const r = results[+b.dataset.i];
+    if (!r) return;
+    setPin(r.lat, r.lng, true);
+    if (!E.name.value.trim()) E.name.value = r.name;
+    if (!E.place.value.trim()) E.place.value = r.label.split(',').slice(0, 3).join(',').trim();
+    res.hidden = true;
+  });
+}
+
+/* ============ Operazioni sulle tappe ============ */
+function insertChrono(t, s) {
+  const old = t.stops.indexOf(s);
+  if (old >= 0) t.stops.splice(old, 1);
+  if (s.time) {
+    const k = t.stops.findIndex(x => x.day === s.day && x.time && x.time > s.time);
+    if (k >= 0) { t.stops.splice(k, 0, s); return; }
+  }
+  t.stops.push(s);
+}
+function shift(id, dir) {
+  const t = cur();
+  const list = t.stops.filter(s => s.day === ui.day);
+  const i = list.findIndex(s => s.id === id), j = i + dir;
+  if (i < 0 || j < 0 || j >= list.length) return;
+  const a = t.stops.indexOf(list[i]), b = t.stops.indexOf(list[j]);
+  [t.stops[a], t.stops[b]] = [t.stops[b], t.stops[a]];
+  save(); render();
+}
+function relocate(id, day, beforeId) {
+  const t = cur();
+  const i = t.stops.findIndex(s => s.id === id);
+  if (i < 0 || id === beforeId) return;
+  const [s] = t.stops.splice(i, 1);
+  s.day = day;
+  const k = beforeId ? t.stops.findIndex(x => x.id === beforeId) : -1;
+  if (k >= 0) t.stops.splice(k, 0, s); else t.stops.push(s);
+  save(); render();
+}
+
+/* ============ Import / Export ============ */
+function download(obj, name) {
+  const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+const slug = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'viaggio';
+function exportTrips(trips, label) {
+  download({ app: 'pianificatore-viaggi', v: 2, exported: new Date().toISOString(), trips }, `itinerario-${label}-${todayISO()}.json`);
+  toast('File JSON esportato');
+}
+function importText(text) {
+  let data;
+  try { data = JSON.parse(text); } catch (e) { return toast('File non valido (JSON non leggibile)'); }
+  const raw = Array.isArray(data) ? data : Array.isArray(data.trips) ? data.trips : data.trip ? [data.trip] : (data && data.name ? [data] : []);
+  const trips = raw.map(sanitizeTrip).filter(Boolean);
+  if (!trips.length) return toast('Nessun viaggio valido trovato nel file');
+  trips.forEach(tr => { if (db.trips.some(x => x.id === tr.id)) tr.id = uid(); db.trips.push(tr); });
+  save();
+  if (trips.length === 1) openTrip(trips[0].id); else render();
+  toast(`Importati ${trips.length} viaggi`);
+}
+$('#file').addEventListener('change', e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => importText(String(r.result));
+  r.onerror = () => toast('Impossibile leggere il file');
+  r.readAsText(f);
+});
+
+/* ============ Toast ============ */
+let toastTimer;
+function toast(msg) {
+  const el = $('#toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+/* ============ Eventi ============ */
+document.addEventListener('click', e => {
+  if (e.target.closest('a')) return;               // lascia funzionare i link alle mappe
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.dataset.act;
+  const holder = el.closest('[data-id]');
+  const id = holder ? holder.dataset.id : null;
+  const t = cur();
+
+  switch (act) {
+    case 'close': dlg.close(); break;
+    case 'new-trip': tripDialog(null); break;
+    case 'open': openTrip(id); break;
+    case 'home': ui.tripId = null; save(); render(); window.scrollTo(0, 0); break;
+    case 'edit-trip': tripDialog(t); break;
+    case 'cover': if (t) coverDialog(t); break;
+    case 'cover-auto': if (t) { t.cover = null; coverTried.delete(t.id); dlg.close(); save(); render(); } break;
+    case 'export-trip': exportTrips([t], slug(t.name)); break;
+    case 'export-all':
+      if (!db.trips.length) return toast('Non ci sono viaggi da esportare');
+      exportTrips(db.trips, 'tutti'); break;
+    case 'import': $('#file').click(); break;
+    case 'del-trip':
+      if (confirm(`Eliminare definitivamente il viaggio "${t.name}"?`)) {
+        db.trips = db.trips.filter(x => x.id !== t.id); ui.tripId = null;
+        dlg.close(); save(); render(); window.scrollTo(0, 0);
+      }
+      break;
+    case 'tab': ui.tab = el.dataset.tab; render(); window.scrollTo(0, 0); break;
+    case 'day': ui.day = +el.dataset.i; ui.nearRef = null; ui.nearPin = ui.nearHover = null; render(); break;
+    case 'view': ui.view = el.dataset.v; render(); break;
+    case 'scope': ui.scope = el.dataset.s; render(); break;
+    case 'toggle-day': {
+      const i = +el.dataset.i;
+      if (ui.hidden.has(i)) ui.hidden.delete(i); else ui.hidden.add(i);
+      render(); break;
+    }
+    case 'locate': locate(id); break;
+    case 'near-toggle':
+      ui.nearOpen = !ui.nearOpen; ui.nearPin = ui.nearHover = null;
+      if (ui.nearOpen) loadNear(); else paintNear();
+      drawPreview(); break;
+    case 'near-filter':
+      if (NEAR_FILTERS[el.dataset.f]) { ui.nearFilter = el.dataset.f; ui.nearPin = ui.nearHover = null; loadNear(); drawPreview(); }
+      break;
+    case 'near-retry': { const r = nearRef(t); if (r) nearCache.delete(nearKey(r, ui.nearFilter)); loadNear(); break; }
+    case 'near-explore':
+      ui.nearRef = id; ui.nearOpen = true; ui.nearPin = ui.nearHover = null; loadNear(); drawPreview();
+      { const n = $('#near'); if (n) n.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      break;
+    case 'near-show': showNear(el.dataset.nid); break;
+    case 'near-add': addNear(el.dataset.nid); break;
+    case 'add-stop': stopDialog(null); break;
+    case 'edit-stop': stopDialog(id); break;
+    case 'del-stop': {
+      const s = t.stops.find(x => x.id === id);
+      if (s && confirm(`Eliminare la tappa "${s.name}"?`)) { t.stops = t.stops.filter(x => x.id !== id); save(); render(); }
+      break;
+    }
+    case 'up': shift(id, -1); break;
+    case 'down': shift(id, 1); break;
+    case 'sort': {
+      const idx = [], list = [];
+      t.stops.forEach((s, i) => { if (s.day === ui.day) { idx.push(i); list.push(s); } });
+      list.sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
+      idx.forEach((ix, k) => { t.stops[ix] = list[k]; });
+      save(); render(); toast('Tappe ordinate per orario'); break;
+    }
+    case 'toggle': { const c = t.checklist.find(x => x.id === id); if (c) { c.done = !c.done; save(); render(); } break; }
+    case 'del-check': t.checklist = t.checklist.filter(x => x.id !== id); save(); render(); break;
+    case 'reset-checks': t.checklist.forEach(c => { c.done = false; }); save(); render(); break;
+    case 'base-list':
+      BASE_LIST.forEach(([group, text]) => t.checklist.push({ id: uid(), group, text, done: false }));
+      save(); render(); break;
+    case 'del-exp': t.budget = t.budget.filter(x => x.id !== id); save(); render(); break;
+  }
+});
+
+document.addEventListener('submit', e => {
+  const f = e.target.closest('form[data-form]');
+  if (!f) return;
+  e.preventDefault();
+  const fd = Object.fromEntries(new FormData(f));
+  const t = cur();
+
+  if (f.dataset.form === 'trip') {
+    const name = (fd.name || '').trim();
+    if (!name || !isDate(fd.start) || !isDate(fd.end)) return;
+    if (fd.end < fd.start) return toast('La data di fine è prima di quella di inizio');
+    const n = diffDays(fd.start, fd.end) + 1;
+    if (n > 120) return toast('Massimo 120 giorni per viaggio');
+    if (t) {
+      const lost = t.stops.filter(s => s.day >= n).length;
+      if (lost && !confirm(`${lost} tappe sono in giorni che non esistono più: verranno spostate nell'ultimo giorno. Continuare?`)) return;
+      if (t.name !== name) { t.center = null; centerTried.delete(t.id); if (t.cover && ['commons', 'curated'].includes(t.cover.src)) { t.cover = null; coverTried.delete(t.id); } }     // nuova destinazione: ricentra la mappa
+      Object.assign(t, { name, start: fd.start, end: fd.end });
+      t.stops.forEach(s => { if (s.day >= n) s.day = n - 1; });
+      dlg.close(); save(); render();
+    } else {
+      const nt = { id: uid(), name, start: fd.start, end: fd.end, currency: 'EUR', limit: 0, center: null, cover: null, stops: [], checklist: [], budget: [] };
+      db.trips.push(nt); dlg.close(); openTrip(nt.id);
+    }
+  }
+
+  if (f.dataset.form === 'cover' && t) {
+    const u = (fd.url || '').trim();
+    if (!/^https?:\/\//i.test(u)) return toast('Incolla un indirizzo che inizi con http:// o https://');
+    const im = new Image();
+    im.onload = () => setCover(t, { src: 'url', url: u, title: '' });
+    im.onerror = () => toast('Non riesco a caricare questa immagine: controlla l’indirizzo');
+    im.referrerPolicy = 'no-referrer'; im.src = u;
+  }
+
+  if (f.dataset.form === 'stop') {
+    const name = (fd.name || '').trim();
+    if (!name) return;
+    let lat = num(fd.lat), lng = num(fd.lng);
+    if (lat === null || lng === null || Math.abs(lat) > 90 || Math.abs(lng) > 180) { lat = null; lng = null; }
+    const data = {
+      name, time: fd.time || '', cat: CATS[fd.cat] ? fd.cat : 'other', day: parseInt(fd.day, 10) || 0,
+      place: (fd.place || '').trim(), cost: Math.max(0, parseFloat(fd.cost) || 0), note: (fd.note || '').trim(), lat, lng
+    };
+    const id = f.dataset.id;
+    if (id) {
+      const s = t.stops.find(x => x.id === id);
+      const moved = s.day !== data.day;
+      Object.assign(s, data);
+      if (moved) insertChrono(t, s);
+    } else {
+      const ns = Object.assign({ id: uid() }, data);
+      insertChrono(t, ns);
+      ui.lastAdded = ns.id;
+      if (hasPos(ns)) { ui.nearRef = ns.id; ui.nearPin = ui.nearHover = null; }
+    }
+    ui.day = data.day;
+    dlg.close(); save(); render();
+  }
+
+  if (f.dataset.form === 'check') {
+    const text = (fd.text || '').trim();
+    if (!text) return;
+    ui.group = GROUPS[fd.group] ? fd.group : 'other';
+    t.checklist.push({ id: uid(), text, group: ui.group, done: false });
+    ui.focus = '#newcheck'; save(); render();
+  }
+
+  if (f.dataset.form === 'expense') {
+    const label = (fd.label || '').trim(), amount = parseFloat(fd.amount);
+    if (!label || !(amount >= 0)) return;
+    t.budget.push({ id: uid(), label, cat: CATS[fd.cat] ? fd.cat : 'other', amount });
+    ui.focus = '#explabel'; save(); render();
+  }
+});
+
+document.addEventListener('change', e => {
+  const k = e.target.dataset && e.target.dataset.change;
+  const t = cur();
+  if (!k || !t) return;
+  if (k === 'currency') t.currency = e.target.value;
+  if (k === 'limit') t.limit = Math.max(0, parseFloat(e.target.value) || 0);
+  save(); render();
+});
+
+/* Trascinamento (desktop): riordina o sposta una tappa su un altro giorno */
+let dragId = null;
+document.addEventListener('dragstart', e => {
+  const li = e.target.closest && e.target.closest('.stop');
+  if (!li) return;
+  dragId = li.dataset.id;
+  e.dataTransfer.effectAllowed = 'move';
+  e.dataTransfer.setData('text/plain', dragId);
+  li.classList.add('dragging');
+});
+document.addEventListener('dragend', () => {
+  dragId = null;
+  document.querySelectorAll('.dragging,.over,.drop').forEach(x => x.classList.remove('dragging', 'over', 'drop'));
+});
+document.addEventListener('dragover', e => {
+  if (!dragId) return;
+  const target = e.target.closest('.stop,.chip');
+  if (!target) return;
+  e.preventDefault();
+  document.querySelectorAll('.over,.drop').forEach(x => x.classList.remove('over', 'drop'));
+  target.classList.add(target.classList.contains('chip') ? 'drop' : 'over');
+});
+document.addEventListener('drop', e => {
+  if (!dragId) return;
+  const chip = e.target.closest('.chip'), li = e.target.closest('.stop');
+  if (chip) { e.preventDefault(); relocate(dragId, +chip.dataset.i, null); }
+  else if (li) { e.preventDefault(); relocate(dragId, ui.day, li.dataset.id); }
+});
+
+/* ============ Avvio ============ */
+if (db.last) openTrip(db.last);
+render();
+</script>
+</body>
+</html>
